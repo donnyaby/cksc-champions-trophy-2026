@@ -528,11 +528,11 @@ window.openMatchDetail=function(id){
     const name=e.player||'';
     let nameHtml,nameHtmlAway;
     if(e.type==='goal'){
-      nameHtml='<span class="md-ev-name">'+name+'</span><span style="font-size:0.66rem;margin-left:3px;">⚽</span>';
-      nameHtmlAway='<span style="font-size:0.66rem;margin-right:3px;">⚽</span><span class="md-ev-name">'+name+'</span>';
+      nameHtml='<span class="md-ev-name">'+name+'</span><span style="font-size:0.66rem;">⚽</span>';
+      nameHtmlAway='<span style="font-size:0.66rem;">⚽</span><span class="md-ev-name">'+name+'</span>';
     } else if(e.type==='assist'){
-      nameHtml='<span class="md-ev-name" style="color:#a0b8d0;">'+name+'</span><span style="font-size:0.66rem;margin-left:3px;">👟</span>';
-      nameHtmlAway='<span style="font-size:0.66rem;margin-right:3px;">👟</span><span class="md-ev-name" style="color:#a0b8d0;">'+name+'</span>';
+      nameHtml='<span class="md-ev-name" style="color:#a0b8d0;">'+name+'</span><span style="font-size:0.66rem;">👟</span>';
+      nameHtmlAway='<span style="font-size:0.66rem;">👟</span><span class="md-ev-name" style="color:#a0b8d0;">'+name+'</span>';
     } else {
       const card=CARD_SVG[e.type]||'';      nameHtml='<span class="md-ev-name">'+name+'</span>'+card;
       nameHtmlAway=card+'<span class="md-ev-name">'+name+'</span>';
@@ -565,11 +565,11 @@ window.openMatchDetail=function(id){
         let nameHtml='';
         if(goal){
           const n=goal.player||'';
-          nameHtml+='<span class="md-ev-name">'+n+'</span><span style="font-size:0.66rem;margin-left:3px;">⚽</span>';
+          nameHtml+='<span class="md-ev-name">'+n+'</span><span style="font-size:0.66rem;">⚽</span>';
         }
         if(assist){
           const n=assist.player||'';
-          nameHtml+='<span class="md-ev-name" style="color:#a0b8d0;margin-left:6px;">'+n+'</span><span style="font-size:0.66rem;margin-left:3px;">\U0001f45f</span>';
+          nameHtml+='<span class="md-ev-name" style="color:#a0b8d0;margin-left:4px;">'+n+'</span><span style="font-size:0.66rem;">👟</span>';
         }
         if(g.side==='home'){
           content+='<div class="md-event"><div class="md-ev-home"><span class="md-ev-min">'+g.min+"'</span>"+nameHtml+'</div><div></div><div></div></div>';
@@ -577,11 +577,11 @@ window.openMatchDetail=function(id){
           let awayHtml='';
           if(goal){
             const n=goal.player||'';
-            awayHtml+='<span style="font-size:0.66rem;margin-right:3px;">⚽</span><span class="md-ev-name">'+n+'</span>';
+            awayHtml+='<span style="font-size:0.66rem;">⚽</span><span class="md-ev-name">'+n+'</span>';
           }
           if(assist){
             const n=assist.player||'';
-            awayHtml+='<span style="font-size:0.66rem;margin-right:3px;margin-left:6px;">\U0001f45f</span><span class="md-ev-name" style="color:#a0b8d0;">'+n+'</span>';
+            awayHtml+='<span style="font-size:0.66rem;margin-right:0px;">👟</span><span class="md-ev-name" style="color:#a0b8d0;">'+n+'</span>';
           }
           content+='<div class="md-event"><div></div><div></div><div class="md-ev-away">'+awayHtml+'<span class="md-ev-min">'+g.min+"'</span></div></div>";
         }
