@@ -404,7 +404,7 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
       <li><a href="#raffle">Raffle</a></li>
       <li><a href="#register">Register</a></li>
       <li><a href="#sponsors">Sponsors</a></li>
-      <li><a href="#scores">Live Scores</a></li>
+      <li><a href="scores.html">Live Scores</a></li>
       <li><a href="#player-signup">Player Sign-Up</a></li>
       <li><a href="#resources">Resources</a></li>
       <li><a href="#" onclick="openSponsorModal();return false;">Sponsor Us</a></li>
@@ -420,7 +420,7 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
   <a href="#raffle" onclick="closeMenu()">&#127920; Raffle</a>
   <a href="#register" onclick="closeMenu()">&#9917; Register</a>
   <a href="#sponsors" onclick="closeMenu()">&#127885; Sponsors</a>
-  <a href="#scores" onclick="closeMenu()">&#128202; Live Scores</a>
+  <a href="scores.html" onclick="closeMenu()">&#128202; Live Scores</a>
   <a href="https://www.youtube.com/@cksccorp7582" target="_blank" rel="noopener" onclick="closeMenu()">&#9654; YouTube Stream</a>
   <a href="#resources" onclick="closeMenu()">&#128196; Resources</a>
   <a href="#" onclick="closeMenu();openSponsorModal();return false;">&#127885; Sponsor Us</a>
@@ -811,12 +811,13 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
       <h2>Live Scores &amp; Bracket</h2>
       <p>Live results, standings, and player stats update throughout tournament day.</p>
     </div>
-    <!-- Tab navigation -->
-    <div class="scores-tabs">
-      <button class="scores-tab active" onclick="switchTab('bracket')">&#127942; Bracket &amp; Results</button>
-      <button class="scores-tab" onclick="switchTab('scorers')">&#9917; Top Scorers</button>
-      <button class="scores-tab" onclick="switchTab('assists')">&#127919; Assists</button>
+    <div style="text-align:center;padding:32px 0 16px;">
+      <a href="scores.html" style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#1a1000;font-weight:800;font-size:1rem;padding:16px 36px;border-radius:50px;text-decoration:none;letter-spacing:0.5px;">
+        ⚽ View Live Scores &amp; Bracket →
+      </a>
+      <p style="margin-top:14px;color:var(--muted);font-size:0.84rem;">Real-time scores, standings, and bracket — updated live on tournament day.</p>
     </div>
+    <div style="display:none;"><!-- legacy tabs hidden -->
     <!-- BRACKET TAB -->
     <div class="tab-panel active" id="tab-bracket">
       <!-- Group standings -->
@@ -914,6 +915,7 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
       </div>
       <p style="text-align:center;color:var(--muted);font-size:0.82rem;margin-top:16px;" id="assistsMsg">Assist stats will appear here on tournament day.</p>
     </div>
+    </div><!-- /legacy tabs hidden -->
   </div>
 </section>
 <div class="section-divider"></div>
