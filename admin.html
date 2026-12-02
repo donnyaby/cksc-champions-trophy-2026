@@ -298,14 +298,18 @@ function buildCard(m){
           <option value="home">${m.home}</option>
           <option value="away">${m.away}</option>
         </select>
-        <select class="ev-select" id="evtype-${m.id}">
+        <select class="ev-select" id="evtype-${m.id}" onchange="toggleAssistField('${m.id}')">
           <option value="goal">⚽ Goal</option>
           <option value="yellow">🟡 Yellow</option>
           <option value="red">🔴 Red</option>
         </select>
         <input class="ev-min-input" type="number" min="1" max="90" placeholder="Min" id="evmin-${m.id}">
-        <input class="ev-name-input" type="text" placeholder="Player (optional)" id="evname-${m.id}" maxlength="30">
+        <input class="ev-name-input" type="text" placeholder="Scorer (optional)" id="evname-${m.id}" maxlength="30">
         <button class="ev-add-btn" onclick="addEvent('${m.id}')">+ Add</button>
+      </div>
+      <div class="assist-row" id="assistrow-${m.id}" style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+        <span style="font-size:0.72rem;color:#6a9abb;white-space:nowrap;">🎯 Assist by:</span>
+        <input class="ev-name-input" type="text" placeholder="Assisting player (optional)" id="evassist-${m.id}" maxlength="30" style="flex:1;">
       </div>
     </div>`;
   return card;
@@ -326,31 +330,47 @@ window.setStatus = function(id,status){
   pushScore(id,sc);
 };
 
+window.toggleAssistField = function(id){
+  const type = document.getElementById('evtype-'+id).value;
+  const row  = document.getElementById('assistrow-'+id);
+  if(row) row.style.display = type==='goal' ? 'flex' : 'none';
+};
+
 function getGoalCount(sc, side){
   if(!Array.isArray(sc.events)) return 0;
   return sc.events.filter(e=>e.type==='goal'&&e.side===side).length;
 }
 
 window.addEvent = function(id){
-  const minEl  = document.getElementById('evmin-'+id);
-  const nameEl = document.getElementById('evname-'+id);
+  const minEl    = document.getElementById('evmin-'+id);
+  const nameEl   = document.getElementById('evname-'+id);
+  const assistEl = document.getElementById('evassist-'+id);
   const min = parseInt(minEl.value);
   if(!min||min<1||min>90){ minEl.style.borderColor='#ff5252'; setTimeout(()=>minEl.style.borderColor='',1200); return; }
-  const sc = getScore(id);
+  const sc   = getScore(id);
+  const type = document.getElementById('evtype-'+id).value;
+  const side = document.getElementById('evside-'+id).value;
   if(!Array.isArray(sc.events)) sc.events=[];
-  const ev = {
-    type:   document.getElementById('evtype-'+id).value,
-    side:   document.getElementById('evside-'+id).value,
-    min:    min
-  };
-  const name = nameEl.value.trim();
-  if(name) ev.player = name;
+
+  // Goal event
+  const ev = { type, side, min };
+  const scorer = nameEl.value.trim();
+  if(scorer) ev.player = scorer;
   sc.events.push(ev);
+
+  // Auto-create assist event if a name was entered and type is goal
+  if(type==='goal' && assistEl){
+    const assistName = assistEl.value.trim();
+    if(assistName){
+      sc.events.push({ type:'assist', side, min, player: assistName });
+    }
+    assistEl.value='';
+  }
+
   sc.events.sort((a,b)=>a.min-b.min);
   // Auto-update score from goal events
   sc.h = String(getGoalCount(sc,'home'));
   sc.a = String(getGoalCount(sc,'away'));
-  // Sync score inputs in the UI
   const hEl=document.getElementById('sh-'+id), aEl=document.getElementById('sa-'+id);
   if(hEl) hEl.value=sc.h;
   if(aEl) aEl.value=sc.a;
