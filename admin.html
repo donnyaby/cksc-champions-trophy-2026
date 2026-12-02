@@ -326,6 +326,11 @@ window.setStatus = function(id,status){
   pushScore(id,sc);
 };
 
+function getGoalCount(sc, side){
+  if(!Array.isArray(sc.events)) return 0;
+  return sc.events.filter(e=>e.type==='goal'&&e.side===side).length;
+}
+
 window.addEvent = function(id){
   const minEl  = document.getElementById('evmin-'+id);
   const nameEl = document.getElementById('evname-'+id);
@@ -342,6 +347,13 @@ window.addEvent = function(id){
   if(name) ev.player = name;
   sc.events.push(ev);
   sc.events.sort((a,b)=>a.min-b.min);
+  // Auto-update score from goal events
+  sc.h = String(getGoalCount(sc,'home'));
+  sc.a = String(getGoalCount(sc,'away'));
+  // Sync score inputs in the UI
+  const hEl=document.getElementById('sh-'+id), aEl=document.getElementById('sa-'+id);
+  if(hEl) hEl.value=sc.h;
+  if(aEl) aEl.value=sc.a;
   minEl.value=''; nameEl.value='';
   pushScore(id,sc);
 };
@@ -350,6 +362,12 @@ window.deleteEvent = function(id,idx){
   const sc = getScore(id);
   if(!Array.isArray(sc.events)) return;
   sc.events.splice(idx,1);
+  // Recalculate score from remaining goal events
+  sc.h = String(getGoalCount(sc,'home'));
+  sc.a = String(getGoalCount(sc,'away'));
+  const hEl=document.getElementById('sh-'+id), aEl=document.getElementById('sa-'+id);
+  if(hEl) hEl.value=sc.h;
+  if(aEl) aEl.value=sc.a;
   pushScore(id,sc);
 };
 

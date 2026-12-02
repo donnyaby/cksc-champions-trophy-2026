@@ -258,27 +258,50 @@ let scores={};
 let playerStats=[];
 
 // ── FIREBASE ──
-const firebaseConfig={
-  apiKey:"AIzaSyDJk-ae9kiEXXPYzGh_QyCoDy8jj-HEWmg",
-  authDomain:"cct2026.firebaseapp.com",
-  projectId:"cct2026",
-  storageBucket:"cct2026.firebasestorage.app",
-  messagingSenderId:"199513723345",
-  appId:"1:199513723345:web:d14d469af57819eb9fd0f0",
-  databaseURL:"https://cct2026-default-rtdb.firebaseio.com"
-};
-const app=initializeApp(firebaseConfig,'scores-viewer');
-const db=getDatabase(app);
-onValue(ref(db,'scores'),snap=>{
-  const data=snap.val();
-  if(data){scores=data;renderAll();}
-  document.getElementById('syncDot').className='sync-dot ok';
-  document.getElementById('syncLabel').textContent='Live';
-},err=>{
-  console.error('Firebase error',err);
-  document.getElementById('syncDot').className='sync-dot err';
-  document.getElementById('syncLabel').textContent='Offline';
-});
+const DB_URL='https://cct2026-default-rtdb.firebaseio.com';
+let fbConnected=false;
+
+// Primary: Firebase SDK realtime listener
+try{
+  const firebaseConfig={
+    apiKey:"AIzaSyDJk-ae9kiEXXPYzGh_QyCoDy8jj-HEWmg",
+    authDomain:"cct2026.firebaseapp.com",
+    projectId:"cct2026",
+    storageBucket:"cct2026.firebasestorage.app",
+    messagingSenderId:"199513723345",
+    appId:"1:199513723345:web:d14d469af57819eb9fd0f0",
+    databaseURL:DB_URL
+  };
+  const app=initializeApp(firebaseConfig,'scores-viewer');
+  const db=getDatabase(app);
+  onValue(ref(db,'scores'),snap=>{
+    fbConnected=true;
+    const data=snap.val();
+    if(data){scores=data;renderAll();}
+    document.getElementById('syncDot').className='sync-dot ok';
+    document.getElementById('syncLabel').textContent='Live';
+  },err=>{
+    console.error('Firebase SDK error',err);
+  });
+}catch(e){console.error('Firebase init error',e);}
+
+// Fallback: poll REST API every 8s if SDK hasn't connected after 4s
+function pollREST(){
+  fetch(DB_URL+'/scores.json')
+    .then(r=>r.json())
+    .then(data=>{
+      if(data){scores=data;renderAll();}
+      document.getElementById('syncDot').className='sync-dot ok';
+      document.getElementById('syncLabel').textContent='Live';
+    })
+    .catch(()=>{
+      document.getElementById('syncDot').className='sync-dot err';
+      document.getElementById('syncLabel').textContent='Offline';
+    });
+}
+setTimeout(()=>{
+  if(!fbConnected){pollREST();setInterval(pollREST,8000);}
+},4000);
 
 // ── TABS ──
 window.switchTab=function switchTab(name,btn){
