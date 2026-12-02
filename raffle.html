@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCT 2026 · Raffle</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#0a0f1c;--navy2:#111828;--gold:#e8c86e;--muted:#4a6080;--border:#1e2d44;--text:#e0e6f0;}
+body{background:var(--navy);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;background:rgba(17,24,40,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(232,200,110,0.2);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;}
+header h1{color:var(--gold);font-size:1.1rem;font-weight:800;letter-spacing:2px;text-shadow:0 0 20px rgba(232,200,110,0.4);}
+.sync-status{font-size:0.75rem;color:var(--muted);display:flex;align-items:center;gap:6px;}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);transition:background 0.3s;}
+.sync-dot.ok{background:#4caf50;}.sync-dot.err{background:#ff5252;}
+.back-link{font-size:0.78rem;color:var(--muted);text-decoration:none;}
+.back-link:hover{color:var(--gold);}
+
+.raffle-wrap{width:100%;max-width:560px;padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:20px;}
+
+/* Prize badge */
+.prize-label-wrap{height:38px;display:flex;align-items:center;justify-content:center;}
+.prize-badge{padding:7px 24px;border-radius:30px;font-size:0.9rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;border:2px solid var(--gold);color:var(--gold);background:rgba(232,200,110,0.12);display:none;animation:badgePulse 1.5s ease-in-out infinite;}
+.prize-badge.show{display:block;}
+@keyframes badgePulse{0%,100%{box-shadow:0 0 10px rgba(232,200,110,0.3);}50%{box-shadow:0 0 25px rgba(232,200,110,0.7);}}
+
+/* Wheel wrapper with glow ring */
+.wheel-outer{position:relative;display:flex;flex-direction:column;align-items:center;}
+.wheel-glow{position:absolute;top:30px;left:50%;transform:translateX(-50%);width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(232,200,110,0.08) 0%,transparent 70%);pointer-events:none;z-index:0;}
+.wheel-glow.spinning{animation:glowPulse 0.6s ease-in-out infinite alternate;}
+@keyframes glowPulse{from{box-shadow:0 0 30px rgba(232,200,110,0.2);}to{box-shadow:0 0 70px rgba(232,200,110,0.6);}}
+.wheel-pointer{width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:34px solid var(--gold);filter:drop-shadow(0 0 10px rgba(232,200,110,0.8));z-index:3;position:relative;}
+canvas#wheel{border-radius:50%;display:block;position:relative;z-index:1;}
+
+/* Winners board */
+.winners-board{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.prize-card{background:var(--navy2);border:1px solid var(--border);border-radius:14px;padding:13px 16px;display:flex;align-items:center;gap:10px;transition:all 0.4s;}
+.prize-card.won{border-color:rgba(232,200,110,0.6);background:rgba(232,200,110,0.07);box-shadow:0 0 20px rgba(232,200,110,0.1);}
+.prize-emoji-icon{font-size:1.6rem;line-height:1;}
+.prize-info{flex:1;min-width:0;}
+.prize-name-label{font-size:0.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+.prize-winner-name{font-size:0.9rem;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.prize-winner-name.tbd{color:var(--muted);font-weight:400;font-style:italic;}
+
+/* Participants */
+.names-section{width:100%;background:var(--navy2);border:1px solid var(--border);border-radius:14px;padding:14px 16px;}
+.names-title{font-size:0.62rem;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:10px;}
+.names-list{display:flex;flex-wrap:wrap;gap:7px;min-height:28px;}
+.name-chip{background:#0d1525;border:1px solid var(--border);border-radius:20px;padding:4px 11px;font-size:0.78rem;color:var(--text);transition:opacity 0.3s;}
+.name-chip.won-out{opacity:0.3;text-decoration:line-through;color:var(--muted);}
+.no-names{color:var(--muted);font-size:0.82rem;font-style:italic;}
+
+/* Confetti canvas */
+#confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:199;}
+
+/* Winner overlay */
+#winner-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:200;align-items:center;justify-content:center;}
+#winner-overlay.show{display:flex;}
+.winner-box{background:linear-gradient(160deg,#111828 0%,#0d1a2e 100%);border:2px solid var(--gold);border-radius:24px;padding:40px 52px;text-align:center;max-width:380px;width:90%;box-shadow:0 0 80px rgba(232,200,110,0.4);animation:popIn 0.5s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popIn{from{transform:scale(0.6);opacity:0;}to{transform:scale(1);opacity:1;}}
+.winner-prize-label{font-size:0.72rem;font-weight:700;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:10px;}
+.winner-emoji-big{font-size:4rem;margin-bottom:4px;animation:bounce 0.6s cubic-bezier(.34,1.56,.64,1) 0.3s both;}
+@keyframes bounce{from{transform:scale(0);}to{transform:scale(1);}}
+.winner-label-text{font-size:0.85rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.winner-name-big{font-size:2.1rem;font-weight:800;color:var(--gold);line-height:1.2;margin-top:8px;text-shadow:0 0 30px rgba(232,200,110,0.5);}
+.close-winner{margin-top:28px;background:linear-gradient(135deg,#e8c86e,#b8966b);color:#0a0f1c;border:none;border-radius:30px;padding:13px 40px;font-size:0.95rem;font-weight:800;cursor:pointer;letter-spacing:1px;}
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<header>
+  <a href="index.html" class="back-link">← Home</a>
+  <h1>🎡 CCT 2026 Raffle</h1>
+  <div class="sync-status">
+    <div class="sync-dot" id="syncDot"></div>
+    <span id="syncLabel">Connecting…</span>
+  </div>
+</header>
+
+<div class="raffle-wrap">
+  <div class="prize-label-wrap">
+    <div class="prize-badge" id="prizeBadge"></div>
+  </div>
+
+  <div class="wheel-outer">
+    <div class="wheel-glow" id="wheelGlow"></div>
+    <div class="wheel-pointer"></div>
+    <canvas id="wheel" width="340" height="340"></canvas>
+  </div>
+
+  <div class="winners-board">
+    <div class="prize-card" id="pc-3rd"><span class="prize-emoji-icon">🥉</span><div class="prize-info"><div class="prize-name-label">3rd Prize</div><div class="prize-winner-name tbd" id="pw-3rd">TBD</div></div></div>
+    <div class="prize-card" id="pc-2nd"><span class="prize-emoji-icon">🥈</span><div class="prize-info"><div class="prize-name-label">2nd Prize</div><div class="prize-winner-name tbd" id="pw-2nd">TBD</div></div></div>
+    <div class="prize-card" id="pc-1st"><span class="prize-emoji-icon">🥇</span><div class="prize-info"><div class="prize-name-label">1st Prize</div><div class="prize-winner-name tbd" id="pw-1st">TBD</div></div></div>
+    <div class="prize-card" id="pc-grand"><span class="prize-emoji-icon">🏆</span><div class="prize-info"><div class="prize-name-label">Grand Prize</div><div class="prize-winner-name tbd" id="pw-grand">TBD</div></div></div>
+  </div>
+
+  <div class="names-section">
+    <div class="names-title">Participants</div>
+    <div class="names-list" id="namesList"><span class="no-names">No names added yet</span></div>
+  </div>
+</div>
+
+<div id="winner-overlay">
+  <div class="winner-box">
+    <div class="winner-prize-label" id="overlayPrizeLabel"></div>
+    <div class="winner-emoji-big" id="overlayEmoji"></div>
+    <div class="winner-label-text">Winner</div>
+    <div class="winner-name-big" id="winnerName"></div>
+    <button class="close-winner" onclick="document.getElementById('winner-overlay').classList.remove('show')">🎉 Congratulations!</button>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getDatabase, ref, onValue } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+
+const firebaseConfig={
+  apiKey:"AIzaSyDJk-ae9kiEXXPYzGh_QyCoDy8jj-HEWmg",
+  authDomain:"cct2026.firebaseapp.com",
+  databaseURL:"https://cct2026-default-rtdb.firebaseio.com",
+  projectId:"cct2026",
+  storageBucket:"cct2026.appspot.com",
+  messagingSenderId:"199513723345",
+  appId:"1:199513723345:web:d14d469af57819eb9fd0f0"
+};
+
+const PRIZES={
+  '3rd':{label:'3rd Prize',emoji:'🥉'},
+  '2nd':{label:'2nd Prize',emoji:'🥈'},
+  '1st':{label:'1st Prize',emoji:'🥇'},
+  'grand':{label:'Grand Prize',emoji:'🏆'}
+};
+
+const app=initializeApp(firebaseConfig,'raffle-viewer');
+const db=getDatabase(app);
+
+// ---- WHEEL ----
+const COLORS=['#c9933a','#1e5fa8','#b03030','#2e7d32','#c97720','#5e35b1','#b5305a','#00796b','#7b3f00','#1565c0'];
+const COLORS2=['#e8c86e','#64b4ff','#ff6b6b','#4caf50','#ff9f43','#a29bfe','#fd79a8','#00cec9','#e17055','#74b9ff'];
+const canvas=document.getElementById('wheel');
+const ctx=canvas.getContext('2d');
+const CX=170,CY=170,R=164;
+let allNames=[],winners={},currentAngle=0,animFrame=null,lastSpinId=null,wheelNames=[];
+
+function drawWheel(rot,names){
+  ctx.clearRect(0,0,340,340);
+  if(!names||!names.length){
+    // empty state
+    const grad=ctx.createRadialGradient(CX,CY,0,CX,CY,R);
+    grad.addColorStop(0,'#1a2744');grad.addColorStop(1,'#0d1525');
+    ctx.beginPath();ctx.arc(CX,CY,R,0,2*Math.PI);ctx.fillStyle=grad;ctx.fill();
+    ctx.strokeStyle='rgba(232,200,110,0.3)';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#4a6080';ctx.font='15px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('No participants yet',CX,CY);
+    return;
+  }
+  const n=names.length,slice=(2*Math.PI)/n;
+  // outer ring shadow
+  ctx.beginPath();ctx.arc(CX,CY,R+3,0,2*Math.PI);
+  ctx.strokeStyle='rgba(232,200,110,0.4)';ctx.lineWidth=3;ctx.stroke();
+  for(let i=0;i<n;i++){
+    const s=rot+i*slice,e=rot+(i+1)*slice;
+    // main slice
+    ctx.beginPath();ctx.moveTo(CX,CY);ctx.arc(CX,CY,R,s,e);ctx.closePath();
+    ctx.fillStyle=COLORS2[i%COLORS2.length];ctx.fill();
+    // inner dark edge
+    ctx.strokeStyle='rgba(0,0,0,0.5)';ctx.lineWidth=1.5;ctx.stroke();
+    // text
+    const mid=rot+(i+0.5)*slice;
+    const maxLen=R*0.58;
+    ctx.save();
+    ctx.translate(CX+Math.cos(mid)*R*0.62,CY+Math.sin(mid)*R*0.62);
+    ctx.rotate(mid+Math.PI/2);
+    ctx.fillStyle='rgba(0,0,0,0.75)';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    let txt=names[i];
+    while(ctx.measureText(txt).width>maxLen&&txt.length>3) txt=txt.slice(0,-1);
+    if(txt!==names[i]) txt=txt.slice(0,-1)+'…';
+    ctx.fillText(txt,0,0);
+    ctx.restore();
+  }
+  // gold outer ring
+  ctx.beginPath();ctx.arc(CX,CY,R,0,2*Math.PI);
+  ctx.strokeStyle='rgba(232,200,110,0.6)';ctx.lineWidth=4;ctx.stroke();
+  // center hub
+  const hub=ctx.createRadialGradient(CX,CY,0,CX,CY,22);
+  hub.addColorStop(0,'#e8c86e');hub.addColorStop(1,'#8a6b44');
+  ctx.beginPath();ctx.arc(CX,CY,22,0,2*Math.PI);ctx.fillStyle=hub;ctx.fill();
+  ctx.strokeStyle='#0a0f1c';ctx.lineWidth=2;ctx.stroke();
+  // hub star
+  ctx.fillStyle='#0a0f1c';ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('★',CX,CY);
+}
+
+// ---- CONFETTI ----
+const cc=document.getElementById('confettiCanvas');
+const cctx=cc.getContext('2d');
+let confettiPieces=[];
+function resizeConfetti(){cc.width=window.innerWidth;cc.height=window.innerHeight;}
+resizeConfetti();window.addEventListener('resize',resizeConfetti);
+
+function launchConfetti(){
+  confettiPieces=[];
+  const GOLD=['#e8c86e','#f5d78a','#c9933a','#fff3b0','#d4a853','#ffe066'];
+  for(let i=0;i<180;i++){
+    confettiPieces.push({
+      x:Math.random()*cc.width,y:-20,
+      vx:(Math.random()-0.5)*6,vy:Math.random()*4+3,
+      w:Math.random()*10+5,h:Math.random()*6+3,
+      color:GOLD[Math.floor(Math.random()*GOLD.length)],
+      angle:Math.random()*360,spin:(Math.random()-0.5)*6,
+      alpha:1
+    });
+  }
+  animateConfetti();
+}
+function animateConfetti(){
+  cctx.clearRect(0,0,cc.width,cc.height);
+  confettiPieces=confettiPieces.filter(p=>p.alpha>0.05);
+  confettiPieces.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.vy+=0.12;p.angle+=p.spin;
+    if(p.y>cc.height*0.7) p.alpha-=0.03;
+    cctx.save();
+    cctx.globalAlpha=p.alpha;
+    cctx.translate(p.x,p.y);
+    cctx.rotate(p.angle*Math.PI/180);
+    cctx.fillStyle=p.color;
+    cctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+    cctx.restore();
+  });
+  if(confettiPieces.length) requestAnimationFrame(animateConfetti);
+  else cctx.clearRect(0,0,cc.width,cc.height);
+}
+
+// ---- SPIN ANIMATION ----
+function easeOut(t){return 1-Math.pow(1-t,4);}
+
+function animateSpin(spinData){
+  if(animFrame) cancelAnimationFrame(animFrame);
+  const pool=spinData.pool||wheelNames;
+  wheelNames=pool;
+  const badge=document.getElementById('prizeBadge');
+  const p=PRIZES[spinData.prizeKey]||{label:spinData.prize||'Prize',emoji:'🏆'};
+  badge.textContent=p.emoji+' '+p.label;
+  badge.classList.add('show');
+  document.getElementById('wheelGlow').classList.add('spinning');
+
+  const start=spinData.startAngle,end=spinData.endAngle;
+  const t0=spinData.startTime,dur=spinData.duration;
+
+  function frame(){
+    const elapsed=Math.max(0,Date.now()-t0);
+    const t=Math.min(elapsed/dur,1);
+    currentAngle=start+(end-start)*easeOut(t);
+    drawWheel(currentAngle,pool);
+    if(t<1){ animFrame=requestAnimationFrame(frame); }
+    else {
+      currentAngle=end; drawWheel(end,pool);
+      document.getElementById('wheelGlow').classList.remove('spinning');
+      showWinner(spinData.winner,p);
+      animFrame=null;
+    }
+  }
+  animFrame=requestAnimationFrame(frame);
+}
+
+function showWinner(name,prize){
+  document.getElementById('overlayPrizeLabel').textContent=prize.label;
+  document.getElementById('overlayEmoji').textContent=prize.emoji;
+  document.getElementById('winnerName').textContent=name;
+  document.getElementById('winner-overlay').classList.add('show');
+  launchConfetti();
+}
+
+function getPool(){
+  const wonNames=new Set(Object.values(winners));
+  return allNames.filter(n=>!wonNames.has(n));
+}
+
+function renderNames(){
+  const el=document.getElementById('namesList');
+  const wonNames=new Set(Object.values(winners));
+  if(!allNames.length){el.innerHTML='<span class="no-names">No participants yet</span>';return;}
+  el.innerHTML=allNames.map(n=>
+    `<span class="name-chip${wonNames.has(n)?' won-out':''}">${n}</span>`
+  ).join('');
+}
+
+function renderWinners(){
+  Object.keys(PRIZES).forEach(key=>{
+    const pw=document.getElementById('pw-'+key);
+    const pc=document.getElementById('pc-'+key);
+    if(!pw||!pc) return;
+    if(winners[key]){
+      pw.textContent=winners[key];
+      pw.classList.remove('tbd');
+      pc.classList.add('won');
+    } else {
+      pw.textContent='TBD';
+      pw.classList.add('tbd');
+      pc.classList.remove('won');
+    }
+  });
+}
+
+onValue(ref(db,'raffle'),(snap)=>{
+  document.getElementById('syncDot').className='sync-dot ok';
+  document.getElementById('syncLabel').textContent='Live';
+  const data=snap.val()||{};
+  allNames=Array.isArray(data.names)?data.names:(data.names?Object.values(data.names):[]);
+  winners=data.winners||{};
+  renderNames();
+  renderWinners();
+  if(!animFrame){ wheelNames=getPool(); drawWheel(currentAngle,wheelNames); }
+
+  const spin=data.spin;
+  if(spin&&spin.id&&spin.id!==lastSpinId&&spin.active){
+    lastSpinId=spin.id;
+    animateSpin(spin);
+  }
+},(err)=>{
+  document.getElementById('syncDot').className='sync-dot err';
+  document.getElementById('syncLabel').textContent='Offline';
+});
+
+drawWheel(0,[]);
+</script>
+</body>
+</html>

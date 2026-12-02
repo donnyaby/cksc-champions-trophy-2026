@@ -80,6 +80,50 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .reset-section{margin-top:32px;padding-top:20px;border-top:1px solid #1e2d44;text-align:center;}
 .reset-btn{background:transparent;border:1px solid #ff5252;color:#ff5252;padding:10px 24px;border-radius:8px;font-size:0.82rem;cursor:pointer;}
 
+/* RAFFLE */
+.raffle-card{background:#111828;border:1px solid #1e2d44;border-radius:14px;padding:18px;margin-bottom:12px;}
+.raffle-name-row{display:flex;gap:8px;margin-bottom:14px;}
+.raffle-name-input{flex:1;background:#0d1525;border:1px solid #2a3448;border-radius:8px;color:#fff;padding:9px 12px;font-size:0.85rem;}
+.raffle-name-input:focus{outline:none;border-color:#e8c86e;}
+.raffle-add-btn{background:#e8c86e;color:#0a0f1c;border:none;border-radius:8px;padding:9px 16px;font-size:0.82rem;font-weight:700;cursor:pointer;white-space:nowrap;}
+.raffle-names-list{display:flex;flex-wrap:wrap;gap:7px;min-height:28px;margin-bottom:16px;}
+.rn-chip{display:flex;align-items:center;gap:5px;background:#0d1525;border:1px solid #2a3448;border-radius:20px;padding:4px 8px 4px 12px;font-size:0.78rem;color:#c8d8f0;}
+.rn-del{background:none;border:none;color:#4a6080;cursor:pointer;font-size:0.9rem;padding:0 2px;line-height:1;}
+.rn-del:hover{color:#ff6b6b;}
+.raffle-no-names{color:#4a6080;font-size:0.82rem;font-style:italic;}
+.prize-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:0;}
+.prize-spin-btn{padding:12px 8px;border:1px solid #2a3448;border-radius:12px;background:#0d1525;color:#c8d8f0;font-size:0.82rem;font-weight:700;cursor:pointer;text-align:center;transition:all 0.15s;line-height:1.3;}
+.prize-spin-btn:hover:not(:disabled){border-color:#e8c86e;color:#e8c86e;background:rgba(232,200,110,0.08);}
+.prize-spin-btn:active:not(:disabled){transform:scale(0.97);}
+.prize-spin-btn:disabled{opacity:0.45;cursor:not-allowed;}
+.prize-spin-btn.won{border-color:rgba(76,175,80,0.5);color:#4caf50;background:rgba(76,175,80,0.08);cursor:default;}
+.prize-winners-board{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.pw-card{background:#0d1525;border:1px solid #1e2d44;border-radius:10px;padding:10px 12px;}
+.pw-card.won{border-color:rgba(232,200,110,0.4);}
+.pw-label{font-size:0.62rem;color:#4a6080;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;}
+.pw-name{font-size:0.85rem;font-weight:700;color:#e8c86e;}
+.pw-name.tbd{color:#4a6080;font-weight:400;font-style:italic;}
+.raffle-reset-btn{margin-top:14px;width:100%;background:transparent;border:1px solid #2a3448;color:#4a6080;border-radius:8px;padding:9px;font-size:0.78rem;cursor:pointer;}
+.raffle-reset-btn:hover{border-color:#ff5252;color:#ff5252;}
+.upload-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding:10px 12px;background:#0d1525;border:1px dashed #2a3448;border-radius:10px;cursor:pointer;transition:border-color 0.15s;}
+.upload-row:hover{border-color:#e8c86e;}
+.upload-row input[type=file]{display:none;}
+.upload-icon{font-size:1.1rem;}
+.upload-text{flex:1;font-size:0.78rem;color:#4a6080;}
+.upload-text span{color:#e8c86e;font-weight:600;}
+.import-preview{background:#0d1525;border:1px solid #1e2d44;border-radius:10px;padding:12px;margin-bottom:10px;display:none;}
+.import-preview.show{display:block;}
+.import-preview-title{font-size:0.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#4a6080;margin-bottom:8px;}
+.import-table{width:100%;border-collapse:collapse;font-size:0.76rem;}
+.import-table th{text-align:left;color:#4a6080;padding:4px 6px;border-bottom:1px solid #1e2d44;font-weight:600;font-size:0.65rem;text-transform:uppercase;}
+.import-table td{padding:5px 6px;color:#c8d8f0;border-bottom:1px solid #111828;}
+.import-table tr:last-child td{border-bottom:none;}
+.import-table .entries-badge{display:inline-block;background:rgba(232,200,110,0.15);border:1px solid rgba(232,200,110,0.3);border-radius:12px;padding:1px 8px;color:#e8c86e;font-size:0.7rem;font-weight:700;}
+.import-actions{display:flex;gap:8px;margin-top:10px;}
+.import-confirm{flex:1;background:#e8c86e;color:#0a0f1c;border:none;border-radius:8px;padding:9px;font-size:0.8rem;font-weight:700;cursor:pointer;}
+.import-cancel{background:transparent;border:1px solid #2a3448;color:#4a6080;border-radius:8px;padding:9px 14px;font-size:0.8rem;cursor:pointer;}
+.import-summary{font-size:0.75rem;color:#4caf50;margin-top:6px;}
+
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1e2d44;color:#e0e6f0;padding:10px 20px;border-radius:20px;font-size:0.82rem;opacity:0;transition:opacity 0.3s;pointer-events:none;white-space:nowrap;z-index:9998;}
 #toast.show{opacity:1;}
 
@@ -141,12 +185,56 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     <div class="reset-section">
       <button class="reset-btn" onclick="confirmReset()">Reset All Scores</button>
     </div>
+
+    <div class="phase-label" style="margin-top:32px;">🎡 Raffle</div>
+    <div class="raffle-card">
+      <div class="raffle-name-row">
+        <input class="raffle-name-input" id="raffleInput" type="text" placeholder="Add participant name…" maxlength="40" onkeydown="if(event.key==='Enter')window.addRaffleName()">
+        <button class="raffle-add-btn" onclick="window.addRaffleName()">+ Add</button>
+      </div>
+      <label class="upload-row" for="xlsxUpload">
+        <input type="file" id="xlsxUpload" accept=".xlsx,.xls,.csv" onchange="window.handleXlsxUpload(this)">
+        <span class="upload-icon">📊</span>
+        <div class="upload-text">Upload Excel / CSV — <span>Col A: Name, Col B: Entries (optional)</span></div>
+        <span style="font-size:0.72rem;color:#e8c86e;font-weight:700;">Browse</span>
+      </label>
+      <div class="import-preview" id="importPreview">
+        <div class="import-preview-title">Preview — confirm to add to raffle</div>
+        <div style="max-height:180px;overflow-y:auto;">
+          <table class="import-table">
+            <thead><tr><th>Name</th><th>Entries</th></tr></thead>
+            <tbody id="importTableBody"></tbody>
+          </table>
+        </div>
+        <div class="import-summary" id="importSummary"></div>
+        <div class="import-actions">
+          <button class="import-confirm" onclick="window.confirmImport()">✓ Add All to Raffle</button>
+          <button class="import-cancel" onclick="window.cancelImport()">Cancel</button>
+        </div>
+      </div>
+      <div class="raffle-names-list" id="raffleNamesList"><span class="raffle-no-names">No names yet</span></div>
+      <div class="prize-btns">
+        <button class="prize-spin-btn" id="pbtn-3rd"  onclick="window.spinPrize('3rd')" >🥉 3rd Prize</button>
+        <button class="prize-spin-btn" id="pbtn-2nd"  onclick="window.spinPrize('2nd')" >🥈 2nd Prize</button>
+        <button class="prize-spin-btn" id="pbtn-1st"  onclick="window.spinPrize('1st')" >🥇 1st Prize</button>
+        <button class="prize-spin-btn" id="pbtn-grand" onclick="window.spinPrize('grand')">🏆 Grand Prize</button>
+      </div>
+      <div class="prize-winners-board">
+        <div class="pw-card" id="pwc-3rd"><div class="pw-label">🥉 3rd Prize</div><div class="pw-name tbd" id="pwn-3rd">TBD</div></div>
+        <div class="pw-card" id="pwc-2nd"><div class="pw-label">🥈 2nd Prize</div><div class="pw-name tbd" id="pwn-2nd">TBD</div></div>
+        <div class="pw-card" id="pwc-1st"><div class="pw-label">🥇 1st Prize</div><div class="pw-name tbd" id="pwn-1st">TBD</div></div>
+        <div class="pw-card" id="pwc-grand"><div class="pw-label">🏆 Grand Prize</div><div class="pw-name tbd" id="pwn-grand">TBD</div></div>
+      </div>
+      <button class="raffle-reset-btn" onclick="window.resetRaffle()">Reset Raffle Winners</button>
+    </div>
+
     <div style="height:40px;"></div>
   </div>
 </div>
 
 <div id="toast"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script type="module">
 import { initializeApp }                        from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getDatabase, ref, onValue, set }       from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
@@ -408,6 +496,173 @@ window.confirmReset = function(){
     MATCHES.forEach(m=>{ blank[m.id]={h:'-',a:'-',status:'Pre-Match',yh:0,ya:0,rh:0,ra:0,events:[]}; });
     set(ref(db,'scores'),blank).then(()=>showToast('All scores reset'));
   }
+};
+
+// ---- RAFFLE ----
+const PRIZE_META={
+  '3rd':{label:'3rd Prize',emoji:'🥉'},
+  '2nd':{label:'2nd Prize',emoji:'🥈'},
+  '1st':{label:'1st Prize',emoji:'🥇'},
+  'grand':{label:'Grand Prize',emoji:'🏆'}
+};
+let raffleNames=[];
+let raffleWinners={};
+let raffleSpinning=false;
+
+onValue(ref(db,'raffle'),(snap)=>{
+  const data=snap.val()||{};
+  raffleNames=Array.isArray(data.names)?data.names:(data.names?Object.values(data.names):[]);
+  raffleWinners=data.winners||{};
+  renderRaffleNames();
+  renderRaffleWinners();
+});
+
+function renderRaffleNames(){
+  const el=document.getElementById('raffleNamesList');
+  if(!el) return;
+  const wonSet=new Set(Object.values(raffleWinners));
+  if(!raffleNames.length){el.innerHTML='<span class="raffle-no-names">No names yet</span>';return;}
+  el.innerHTML=raffleNames.map((n,i)=>
+    `<span class="rn-chip" style="${wonSet.has(n)?'opacity:0.4;text-decoration:line-through;':''}">${n}<button class="rn-del" onclick="window.removeRaffleName(${i})">✕</button></span>`
+  ).join('');
+}
+
+function renderRaffleWinners(){
+  Object.keys(PRIZE_META).forEach(key=>{
+    const pn=document.getElementById('pwn-'+key);
+    const pc=document.getElementById('pwc-'+key);
+    const pb=document.getElementById('pbtn-'+key);
+    if(!pn) return;
+    if(raffleWinners[key]){
+      pn.textContent=raffleWinners[key];
+      pn.classList.remove('tbd');
+      if(pc) pc.classList.add('won');
+      if(pb){pb.classList.add('won');pb.disabled=true;pb.textContent=PRIZE_META[key].emoji+' '+raffleWinners[key];}
+    } else {
+      pn.textContent='TBD';
+      pn.classList.add('tbd');
+      if(pc) pc.classList.remove('won');
+      if(pb){pb.classList.remove('won');pb.disabled=raffleSpinning;pb.textContent=PRIZE_META[key].emoji+' '+PRIZE_META[key].label;}
+    }
+  });
+}
+
+window.addRaffleName=function(){
+  const inp=document.getElementById('raffleInput');
+  const name=inp.value.trim();
+  if(!name) return;
+  raffleNames.push(name);
+  set(ref(db,'raffle/names'),raffleNames).then(()=>showToast('Added '+name));
+  inp.value='';
+};
+
+window.removeRaffleName=function(i){
+  raffleNames.splice(i,1);
+  set(ref(db,'raffle/names'),raffleNames).then(()=>showToast('Removed'));
+};
+
+window.spinPrize=function(prizeKey){
+  const wonSet=new Set(Object.values(raffleWinners));
+  const pool=raffleNames.filter(n=>!wonSet.has(n));
+  if(!pool.length){showToast('No names left in pool');return;}
+  if(raffleSpinning){showToast('Spin in progress…');return;}
+  raffleSpinning=true;
+  renderRaffleWinners();
+  const n=pool.length,slice=(2*Math.PI)/n;
+  const winnerIdx=Math.floor(Math.random()*n);
+  const winner=pool[winnerIdx];
+  const extraSpins=6+Math.floor(Math.random()*3);
+  const winnerCenter=(winnerIdx+0.5)*slice;
+  const endAngle=(3*Math.PI/2)-winnerCenter+extraSpins*2*Math.PI;
+  const duration=5500+Math.floor(Math.random()*2000);
+  const startTime=Date.now()+250;
+  const spinId='spin-'+Date.now();
+  const p=PRIZE_META[prizeKey];
+  set(ref(db,'raffle/spin'),{
+    id:spinId,active:true,
+    prizeKey:prizeKey,prize:p.label,
+    pool:pool,
+    startAngle:0,endAngle:endAngle,
+    startTime:startTime,duration:duration,
+    winner:winner
+  }).then(()=>{
+    setTimeout(()=>{
+      // save winner
+      const updatedWinners={...raffleWinners,[prizeKey]:winner};
+      set(ref(db,'raffle/winners'),updatedWinners).then(()=>{
+        showToast(p.emoji+' '+p.label+': '+winner);
+        raffleSpinning=false;
+      });
+    },duration+500);
+  });
+};
+
+window.resetRaffle=function(){
+  if(!confirm('Reset all raffle winners? This cannot be undone.')) return;
+  set(ref(db,'raffle/winners'),{}).then(()=>showToast('Raffle winners reset'));
+};
+
+// ---- EXCEL IMPORT ----
+let pendingImport=[];
+
+window.handleXlsxUpload=function(input){
+  const file=input.files[0];
+  if(!file){return;}
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const data=new Uint8Array(e.target.result);
+      const wb=XLSX.read(data,{type:'array'});
+      const ws=wb.Sheets[wb.SheetNames[0]];
+      const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+      pendingImport=[];
+      rows.forEach(row=>{
+        const name=String(row[0]||'').trim();
+        if(!name||name.toLowerCase()==='name') return; // skip empty / header
+        const entries=parseInt(row[1])||1;
+        const count=Math.max(1,entries); // no cap
+        pendingImport.push({name,count});
+      });
+      if(!pendingImport.length){showToast('No names found in file');input.value='';return;}
+      renderImportPreview();
+    }catch(err){
+      showToast('Could not read file');console.error(err);input.value='';
+    }
+  };
+  reader.readAsArrayBuffer(file);
+};
+
+function renderImportPreview(){
+  const tbody=document.getElementById('importTableBody');
+  const summary=document.getElementById('importSummary');
+  const preview=document.getElementById('importPreview');
+  if(!tbody) return;
+  tbody.innerHTML=pendingImport.map(r=>
+    `<tr><td>${r.name}</td><td><span class="entries-badge">${r.count}×</span></td></tr>`
+  ).join('');
+  const totalEntries=pendingImport.reduce((s,r)=>s+r.count,0);
+  summary.textContent=`${pendingImport.length} unique names · ${totalEntries} total entries`;
+  preview.classList.add('show');
+}
+
+window.confirmImport=function(){
+  // Expand names by entry count
+  const expanded=[];
+  pendingImport.forEach(r=>{
+    for(let i=0;i<r.count;i++) expanded.push(r.name);
+  });
+  const merged=[...raffleNames,...expanded];
+  set(ref(db,'raffle/names'),merged).then(()=>{
+    showToast(`Added ${expanded.length} entries from file`);
+    cancelImport();
+    document.getElementById('xlsxUpload').value='';
+  });
+};
+
+window.cancelImport=function(){
+  pendingImport=[];
+  document.getElementById('importPreview').classList.remove('show');
+  document.getElementById('xlsxUpload').value='';
 };
 
 function showToast(msg){
