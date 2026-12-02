@@ -494,8 +494,8 @@ function renderAssists(){
 // ── MATCH DETAIL ──
 const CARD_SVG={
   goal:'<svg viewBox="0 0 16 16" width="14" height="14" style="vertical-align:middle;"><circle cx="8" cy="8" r="7" fill="none" stroke="#e0e6f0" stroke-width="1.5"/><text x="8" y="11.5" text-anchor="middle" font-size="9" fill="#e0e6f0">⚽</text></svg>',
-  yellow:'<svg viewBox="0 0 10 14" width="7" height="10" style="vertical-align:middle;border-radius:1px;"><rect width="10" height="14" rx="1.5" fill="#f5c518"/></svg>',
-  red:'<svg viewBox="0 0 10 14" width="7" height="10" style="vertical-align:middle;"><rect width="10" height="14" rx="1.5" fill="#e53935"/></svg>',
+  yellow:'<svg viewBox="0 0 10 14" width="8" height="11" style="vertical-align:middle;border-radius:1px;"><rect width="10" height="14" rx="1.5" fill="#f5c518"/></svg>',
+  red:'<svg viewBox="0 0 10 14" width="8" height="11" style="vertical-align:middle;"><rect width="10" height="14" rx="1.5" fill="#e53935"/></svg>',
   assist:'<span style="font-size:0.75rem;vertical-align:middle;">🎯</span>'
 };
 const EV_ICON={goal:'⚽',yellow:'🟨',red:'🟥'};
@@ -528,11 +528,11 @@ window.openMatchDetail=function(id){
     const name=e.player||'';
     let nameHtml,nameHtmlAway;
     if(e.type==='goal'){
-      nameHtml='<span class="md-ev-name">'+name+'</span><span style="font-size:0.42rem;margin-left:3px;">⚽</span>';
-      nameHtmlAway='<span style="font-size:0.42rem;margin-right:3px;">⚽</span><span class="md-ev-name">'+name+'</span>';
+      nameHtml='<span class="md-ev-name">'+name+'</span><span style="font-size:0.66rem;margin-left:3px;">⚽</span>';
+      nameHtmlAway='<span style="font-size:0.66rem;margin-right:3px;">⚽</span><span class="md-ev-name">'+name+'</span>';
     } else if(e.type==='assist'){
-      nameHtml='<span class="md-ev-name" style="color:#a0b8d0;">'+name+'</span><span style="font-size:0.42rem;margin-left:3px;">👟</span>';
-      nameHtmlAway='<span style="font-size:0.42rem;margin-right:3px;">👟</span><span class="md-ev-name" style="color:#a0b8d0;">'+name+'</span>';
+      nameHtml='<span class="md-ev-name" style="color:#a0b8d0;">'+name+'</span><span style="font-size:0.66rem;margin-left:3px;">👟</span>';
+      nameHtmlAway='<span style="font-size:0.66rem;margin-right:3px;">👟</span><span class="md-ev-name" style="color:#a0b8d0;">'+name+'</span>';
     } else {
       const card=CARD_SVG[e.type]||'';      nameHtml='<span class="md-ev-name">'+name+'</span>'+card;
       nameHtmlAway=card+'<span class="md-ev-name">'+name+'</span>';
@@ -544,14 +544,59 @@ window.openMatchDetail=function(id){
     }
   }
 
+  // Merge goal+assist at same minute+side into one row
+  function renderEvents(evList){
+    if(!evList.length) return '<div class="md-no-events">No events yet</div>';
+    // Group by min+side key, keeping order
+    const groups=[];
+    const seen={};
+    evList.forEach(e=>{
+      const key=e.min+'|'+e.side;
+      if(!seen[key]){seen[key]=[];groups.push({key,side:e.side,min:e.min,events:seen[key]});}
+      seen[key].push(e);
+    });
+    return groups.map(g=>{
+      const goal=g.events.find(e=>e.type==='goal');
+      const assist=g.events.find(e=>e.type==='assist');
+      const others=g.events.filter(e=>e.type!=='goal'&&e.type!=='assist');
+      let content='';
+      if(goal||assist){
+        // Build combined goal+assist entry
+        let nameHtml='';
+        if(goal){
+          const n=goal.player||'';
+          nameHtml+='<span class="md-ev-name">'+n+'</span><span style="font-size:0.66rem;margin-left:3px;">⚽</span>';
+        }
+        if(assist){
+          const n=assist.player||'';
+          nameHtml+='<span class="md-ev-name" style="color:#a0b8d0;margin-left:6px;">'+n+'</span><span style="font-size:0.66rem;margin-left:3px;">\U0001f45f</span>';
+        }
+        if(g.side==='home'){
+          content+='<div class="md-event"><div class="md-ev-home"><span class="md-ev-min">'+g.min+"'</span>"+nameHtml+'</div><div></div><div></div></div>';
+        } else {
+          let awayHtml='';
+          if(goal){
+            const n=goal.player||'';
+            awayHtml+='<span style="font-size:0.66rem;margin-right:3px;">⚽</span><span class="md-ev-name">'+n+'</span>';
+          }
+          if(assist){
+            const n=assist.player||'';
+            awayHtml+='<span style="font-size:0.66rem;margin-right:3px;margin-left:6px;">\U0001f45f</span><span class="md-ev-name" style="color:#a0b8d0;">'+n+'</span>';
+          }
+          content+='<div class="md-event"><div></div><div></div><div class="md-ev-away">'+awayHtml+'<span class="md-ev-min">'+g.min+"'</span></div></div>";
+        }
+      }
+      others.forEach(e=>{ content+=evRow(e); });
+      return content;
+    }).join('');
+  }
+
   let html='';
   html+='<div class="md-half-head"><span>1st Half</span><span class="md-half-score">'+h1+' – '+a1+'</span></div>';
-  if(ev1.length){html+=ev1.map(e=>evRow(e)).join('');}
-  else{html+='<div class="md-no-events">No events yet</div>';}
+  html+=renderEvents(ev1);
   html+='<div class="md-ht-bar">— Half Time — '+h1+' : '+a1+' —</div>';
   html+='<div class="md-half-head"><span>2nd Half</span><span class="md-half-score">'+(sc.h==='−'||sc.h==='-'?'–':sc.h)+' – '+(sc.a==='-'||sc.a==='−'?'–':sc.a)+'</span></div>';
-  if(ev2.length){html+=ev2.map(e=>evRow(e)).join('');}
-  else{html+='<div class="md-no-events">No events yet</div>';}
+  html+=renderEvents(ev2);
 
   document.getElementById('mdBody').innerHTML=html;
   document.getElementById('mdOverlay').classList.add('open');
