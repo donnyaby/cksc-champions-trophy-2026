@@ -51,6 +51,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .standings-table tr:last-child td{border-bottom:none;}
 .standings-pos{display:inline-flex;width:20px;height:20px;border-radius:50%;font-size:0.68rem;font-weight:700;align-items:center;justify-content:center;margin-right:5px;flex-shrink:0;}
 .standings-pos.q{background:rgba(76,175,80,0.2);color:#4caf50;}
+.standings-pos.qual{background:rgba(255,160,50,0.2);color:#ff9f43;}
 .standings-pos.e{background:rgba(255,255,255,0.06);color:var(--muted);}
 .standings-team-cell{display:flex;align-items:center;}
 .pts-cell{font-weight:800;color:var(--gold-bright);}
@@ -186,7 +187,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
             <thead><tr><th>Team</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead>
             <tbody id="standingsA"></tbody>
           </table>
-          <div class="qualify-note">▌ 1st → Direct to Semis · 2nd & 3rd → Qualifiers</div>
+          <div class="qualify-note"><span style="color:#4caf50;">▌ 1st → Direct to Semis</span> &nbsp;<span style="color:#ff9f43;">2nd &amp; 3rd → Qualifiers</span></div>
         </div>
         <div class="results-wrap">
           <div class="results-head">Group A · Results</div>
@@ -202,7 +203,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
             <thead><tr><th>Team</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead>
             <tbody id="standingsB"></tbody>
           </table>
-          <div class="qualify-note">▌ 1st → Direct to Semis · 2nd & 3rd → Qualifiers</div>
+          <div class="qualify-note"><span style="color:#4caf50;">▌ 1st → Direct to Semis</span> &nbsp;<span style="color:#ff9f43;">2nd &amp; 3rd → Qualifiers</span></div>
         </div>
         <div class="results-wrap">
           <div class="results-head">Group B · Results</div>
@@ -414,8 +415,8 @@ function renderStandings(){
   ['A','B'].forEach(grp=>{
     const rows=computeStandings(grp);
     document.getElementById('standings'+grp).innerHTML=rows.map((r,i)=>{
-      const q=i<2;
-      return '<tr><td><div class="standings-team-cell"><span class="standings-pos '+(q?'q':'e')+'">'+(i+1)+'</span>'+r.name+'</div></td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td>'+(r.gd>=0?'+':'')+r.gd+'</td><td class="pts-cell">'+r.pts+'</td></tr>';
+      const cls=i===0?'q':i<3?'qual':'e';
+      return '<tr><td><div class="standings-team-cell"><span class="standings-pos '+cls+'">'+(i+1)+'</span>'+r.name+'</div></td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td>'+(r.gd>=0?'+':'')+r.gd+'</td><td class="pts-cell">'+r.pts+'</td></tr>';
     }).join('');
   });
 }
