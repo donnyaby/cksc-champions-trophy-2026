@@ -433,7 +433,7 @@ function renderGroupScores(){
       const sc=scores[id]||{h:'-',a:'-',status:'Pre-Match'};
       const isLive=sc.status==='Live',isFT=sc.status==='FT',isHT=sc.status==='HT';
       const statusHtml=isLive?'<span class="live-dot"></span>LIVE':isFT?'✓ Full Time':isHT?'Half Time':m.time;
-      return '<div class="gs-score-card" onclick="openMatchDetail(\''+id+'\')"><div class="gs-score-teams"><span class="gs-team">'+m.home+'</span><span class="gs-score-val">'+sc.h+' – '+sc.a+'</span><span class="gs-team away">'+m.away+'</span></div><div class="gs-match-meta">'+m.label+' · '+statusHtml+'</div>'+streamLink()+'</div>';
+      return '<div class="gs-score-card" onclick="openMatchDetail(\''+id+'\')"><div class="gs-score-teams"><span class="gs-team">'+m.home+'</span><span class="gs-score-val">'+sc.h+' – '+sc.a+'</span><span class="gs-team away">'+m.away+'</span></div><div class="gs-match-meta">'+m.label+' · '+statusHtml+'</div></div>';
     }).join('');
   });
 }
@@ -620,7 +620,7 @@ function renderAll(){
 
 // Set stream links on bracket boxes
 if(STREAM_URL){
-  ['sl-sf1','sl-sf2','sl-fin','sl-3rd'].forEach(id=>{
+  ['sl-sf1','sl-sf2','sl-3rd','sl-fin'].forEach(id=>{
     const el=document.getElementById(id);
     if(el)el.href=STREAM_URL;
   });
