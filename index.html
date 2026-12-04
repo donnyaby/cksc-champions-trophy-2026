@@ -411,7 +411,7 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
       <li><a href="#teams">Teams</a></li>
       <li><a href="#raffle">Raffle</a></li>
       <li><a href="raffle.html" style="color:var(--gold-bright);font-weight:700;letter-spacing:0.5px;text-shadow:0 0 12px rgba(232,200,110,0.6);animation:goldPulse 2s ease-in-out infinite;">🎡 Raffle Live</a></li>
-      <li><a href="#register">Register</a></li>
+      <!-- Register hidden: registration closed -->
       <li><a href="#sponsors">Sponsors</a></li>
       <li><a href="scores.html">Live Scores</a></li>
       <li><a href="#player-signup">Player Sign-Up</a></li>
@@ -428,7 +428,7 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
   <a href="#teams" onclick="closeMenu()">&#9917; Teams</a>
   <a href="#raffle" onclick="closeMenu()">🎟️ Raffle Tickets</a>
   <a href="raffle.html" onclick="closeMenu()" style="color:var(--gold-bright);font-weight:700;text-shadow:0 0 10px rgba(232,200,110,0.5);">🎡 Raffle Live</a>
-  <a href="#register" onclick="closeMenu()">&#9917; Register</a>
+  <!-- Register hidden: registration closed -->
   <a href="#sponsors" onclick="closeMenu()">&#127885; Sponsors</a>
   <a href="scores.html" onclick="closeMenu()">&#128202; Live Scores</a>
   <a href="https://www.youtube.com/@ckscfootballclub" target="_blank" rel="noopener" onclick="closeMenu()">&#9654; YouTube Stream</a>
@@ -587,7 +587,7 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
 </section>
 <div class="section-divider"></div>
 <!-- REGISTER -->
-<section id="register">
+<section id="register" style="display:none">
   <div class="section">
     <div class="section-head"><span class="eyebrow">Team Registration</span><h2>Secure Your Spot</h2></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;">
@@ -1127,7 +1127,7 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
 <footer>
   <div class="footer-inner">
     <div class="footer-brand"><img class="footer-crest" src="assets/cksc-logo.png" alt="CKSC FC"><p>The CKSC Champions Trophy is organized and operated by CKSC Corp, a 501(c)(4) nonprofit based in Apex, North Carolina. Supporting Triangle-area soccer since 2012.</p></div>
-    <div class="footer-col"><h5>Tournament</h5><ul><li><a href="#glance">Overview</a></li><li><a href="#schedule">Schedule</a></li><li><a href="#raffle">Raffle</a></li><li><a href="#register">Register</a></li></ul></div>
+    <div class="footer-col"><h5>Tournament</h5><ul><li><a href="#glance">Overview</a></li><li><a href="#schedule">Schedule</a></li><li><a href="#raffle">Raffle</a></li></ul></div>
     <div class="footer-col"><h5>Organization</h5><ul><li><a href="#sponsors">Sponsors</a></li><li><a href="#about">About CKSC</a></li><li><a href="https://www.youtube.com/@ckscfootballclub" target="_blank">YouTube Channel</a></li><li><a href="mailto:donnyaby@gmail.com">Email Us</a></li></ul></div>
   </div>
   <div class="footer-bottom"><p>&copy; 2026 CKSC Corp &middot; 501(c)(4) Nonprofit &middot; Apex, NC &middot; All rights reserved.</p><p style="color:var(--gold-dark);">CKSC Football Club &middot; Est. 2012</p></div>
@@ -1137,7 +1137,7 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
   <div class="mbn-items">
     <a href="#home" class="mbn-item"><span class="ico">&#127968;</span>Home</a>
     <a href="#schedule" class="mbn-item"><span class="ico">&#128197;</span>Schedule</a>
-    <a href="#register" class="mbn-item"><span class="ico">&#9917;</span>Register</a>
+    <a href="#schedule" class="mbn-item"><span class="ico">&#128197;</span>Schedule</a>
     <a href="#scores" class="mbn-item"><span class="ico">&#127942;</span>Bracket</a>
     <a href="https://www.youtube.com/@ckscfootballclub" class="mbn-item" target="_blank"><span class="ico">&#9654;</span>Stream</a>
   </div>
