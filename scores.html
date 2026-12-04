@@ -76,18 +76,51 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 
 /* KNOCKOUT BRACKET */
 .ko-section{margin-bottom:28px;}
-.bk-match{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;transition:border-color 0.2s;}
-.bk-match:hover{border-color:rgba(184,150,107,0.35);}
-.bk-match.champ{border-color:rgba(184,150,107,0.45);background:linear-gradient(135deg,rgba(184,150,107,0.07),rgba(184,150,107,0.02));}
-.bk-match.challengers{border-color:rgba(100,160,255,0.3);background:rgba(100,160,255,0.03);}
-.bk-match-label{font-size:0.62rem;color:var(--gold-light);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;}
+
+/* CL-STYLE BRACKET */
+.bracket-wrap{background:linear-gradient(160deg,#060d1f 0%,#0a1428 60%,#0d1a30 100%);border:1px solid rgba(184,150,107,0.2);border-radius:16px;padding:20px 12px;position:relative;overflow:hidden;}
+.bracket-wrap::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(184,150,107,0.04) 0%,transparent 70%);pointer-events:none;}
+.bracket-grid{display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr;align-items:stretch;gap:0;min-height:300px;}
+/* Columns */
+.br-col-semis{display:flex;flex-direction:column;justify-content:space-around;gap:12px;}
+.br-col-finals{display:flex;flex-direction:column;justify-content:space-around;gap:12px;}
+/* Connector columns */
+.br-col-connectors{display:flex;flex-direction:column;align-items:stretch;}
+/* Match box */
+.bk-match{background:rgba(10,20,45,0.9);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:10px 12px;cursor:pointer;transition:border-color 0.2s,box-shadow 0.2s;}
+.bk-match:hover{border-color:rgba(184,150,107,0.5);box-shadow:0 0 16px rgba(184,150,107,0.1);}
+.bk-match.champ{border-color:rgba(184,150,107,0.55);background:linear-gradient(135deg,rgba(184,150,107,0.1),rgba(10,20,45,0.9));box-shadow:0 0 20px rgba(184,150,107,0.12);}
+.bk-match.challengers{border-color:rgba(100,160,255,0.35);background:linear-gradient(135deg,rgba(100,160,255,0.06),rgba(10,20,45,0.9));}
+.bk-match-label{font-size:0.6rem;color:var(--gold-light);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:7px;}
 .bk-match.challengers .bk-match-label{color:#7ab0ff;}
-.bk-team-row{display:flex;justify-content:space-between;align-items:center;padding:3px 0;gap:8px;}
-.bk-team-name{font-size:0.78rem;font-weight:600;color:var(--text);}
-.bk-team-score{font-size:0.9rem;font-weight:800;color:var(--white);min-width:14px;text-align:center;}
-.bk-divider{height:1px;background:rgba(255,255,255,0.06);margin:3px 0;}
-.bk-status{font-size:0.63rem;color:var(--muted);margin-top:5px;text-align:center;}
+.bk-team-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;gap:8px;}
+.bk-team-name{font-size:0.76rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px;}
+.bk-team-score{font-size:0.95rem;font-weight:800;color:var(--white);min-width:16px;text-align:center;}
+.bk-divider{height:1px;background:rgba(255,255,255,0.07);margin:2px 0;}
+.bk-status{font-size:0.6rem;color:var(--muted);margin-top:5px;text-align:center;letter-spacing:0.5px;}
 .bk-live{color:#22c55e;}
+
+/* Bracket connector lines */
+.br-conn{display:flex;flex-direction:column;position:relative;}
+.br-conn-top{flex:1;border-right:2px solid rgba(184,150,107,0.3);border-bottom:2px solid rgba(184,150,107,0.3);border-radius:0 0 6px 0;margin-bottom:6px;}
+.br-conn-bot{flex:1;border-right:2px solid rgba(184,150,107,0.3);border-top:2px solid rgba(184,150,107,0.3);border-radius:0 6px 0 0;margin-top:6px;}
+.br-conn-mid-h{width:100%;height:2px;background:rgba(184,150,107,0.3);align-self:center;}
+.br-conn.blue .br-conn-top{border-color:rgba(100,160,255,0.3);}
+.br-conn.blue .br-conn-bot{border-color:rgba(100,160,255,0.3);}
+.br-conn.blue .br-conn-mid-h{background:rgba(100,160,255,0.3);}
+
+/* Center trophy */
+.bracket-trophy{text-align:center;padding:8px 0;font-size:0.6rem;color:rgba(184,150,107,0.5);font-weight:700;letter-spacing:1px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
+.bracket-trophy .tr-icon{font-size:1.4rem;}
+.bracket-round-label{font-size:0.6rem;font-weight:700;letter-spacing:1.5px;color:rgba(184,150,107,0.5);text-transform:uppercase;text-align:center;margin-bottom:6px;}
+.bracket-round-label.blue{color:rgba(100,160,255,0.5);}
+
+@media(max-width:500px){
+  .bracket-grid{grid-template-columns:1fr 20px 1fr 20px 1fr;}
+  .bk-team-name{font-size:0.65rem;max-width:72px;}
+  .bk-team-score{font-size:0.82rem;}
+  .bk-match{padding:8px 8px;}
+}
 
 /* CONNECTOR */
 .ko-conn{display:flex;flex-direction:column;align-items:center;align-self:stretch;}
@@ -216,57 +249,116 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     <!-- KNOCKOUT STAGE -->
     <div class="phase-label">Knockout Stage</div>
     <div class="ko-section">
+      <div class="bracket-wrap">
 
-      <!-- SEMI-FINALS row -->
-      <div style="font-size:0.68rem;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:10px;">Semi-Finals · 1:00 PM</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:8px;">
-        <div class="bk-match" id="bk-sf1" onclick="openMatchDetail('sf1')">
-          <div class="bk-match-label">🏅 Semi-Final 1</div>
-          <div class="bk-team-row"><span class="bk-team-name" id="bk-sf1-h">Winner Group A</span><span class="bk-team-score" id="bk-sf1-sh">-</span></div>
-          <div class="bk-divider"></div>
-          <div class="bk-team-row"><span class="bk-team-name" id="bk-sf1-a">Runner-Up Grp B</span><span class="bk-team-score" id="bk-sf1-sa">-</span></div>
-          <div class="bk-status" id="bk-sf1-st">Pre-Match</div>
-          <div style="text-align:center;margin-top:6px;"><a class="stream-link" id="sl-sf1" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="width:11px;height:11px;fill:currentColor;vertical-align:middle;"><path d="M8 5v14l11-7z"/></svg> Watch Live</a></div>
+        <!-- QUALIFIERS -->
+        <div style="font-size:0.6rem;font-weight:700;letter-spacing:2px;color:rgba(160,185,210,0.5);text-transform:uppercase;margin-bottom:10px;">⚔️ Qualifiers · 1:15 PM</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
+          <div class="bk-match" id="bk-q1" onclick="openMatchDetail('q1')">
+            <div class="bk-match-label" style="color:#a0b8d0;">M7 · Qualifier 1 · Field 3A</div>
+            <div class="bk-team-row"><span class="bk-team-name" id="bk-q1-h">Grp A Runner-Up</span><span class="bk-team-score" id="bk-q1-sh">-</span></div>
+            <div class="bk-divider"></div>
+            <div class="bk-team-row"><span class="bk-team-name" id="bk-q1-a">Grp B 3rd Place</span><span class="bk-team-score" id="bk-q1-sa">-</span></div>
+            <div class="bk-status" id="bk-q1-st">Pre-Match</div>
+          </div>
+          <div class="bk-match" id="bk-q2" onclick="openMatchDetail('q2')">
+            <div class="bk-match-label" style="color:#a0b8d0;">M8 · Qualifier 2 · Field 3B</div>
+            <div class="bk-team-row"><span class="bk-team-name" id="bk-q2-h">Grp B Runner-Up</span><span class="bk-team-score" id="bk-q2-sh">-</span></div>
+            <div class="bk-divider"></div>
+            <div class="bk-team-row"><span class="bk-team-name" id="bk-q2-a">Grp A 3rd Place</span><span class="bk-team-score" id="bk-q2-sa">-</span></div>
+            <div class="bk-status" id="bk-q2-st">Pre-Match</div>
+          </div>
         </div>
-        <div class="bk-match" id="bk-sf2" onclick="openMatchDetail('sf2')">
-          <div class="bk-match-label">🏅 Semi-Final 2</div>
-          <div class="bk-team-row"><span class="bk-team-name" id="bk-sf2-h">Winner Group B</span><span class="bk-team-score" id="bk-sf2-sh">-</span></div>
-          <div class="bk-divider"></div>
-          <div class="bk-team-row"><span class="bk-team-name" id="bk-sf2-a">Runner-Up Grp A</span><span class="bk-team-score" id="bk-sf2-sa">-</span></div>
-          <div class="bk-status" id="bk-sf2-st">Pre-Match</div>
-          <div style="text-align:center;margin-top:6px;"><a class="stream-link" id="sl-sf2" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="width:11px;height:11px;fill:currentColor;vertical-align:middle;"><path d="M8 5v14l11-7z"/></svg> Watch Live</a></div>
-        </div>
-      </div>
 
-      <!-- Arrow row -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:4px;">
-        <div style="text-align:center;font-size:1.2rem;color:rgba(184,150,107,0.5);">↓</div>
-        <div style="text-align:center;font-size:1.2rem;color:rgba(100,160,255,0.4);">↓</div>
-      </div>
+        <!-- CHAMPIONS BRACKET (top half) -->
+        <div style="font-size:0.6rem;font-weight:700;letter-spacing:2px;color:rgba(184,150,107,0.6);text-transform:uppercase;margin-bottom:10px;">🏆 Champions Path · 2:15 PM</div>
+        <div class="bracket-grid" style="margin-bottom:20px;">
 
-      <!-- FINALS row -->
-      <div style="font-size:0.68rem;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:10px;">Finals · 2:45 PM</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-        <!-- Champions Trophy Final -->
-        <div class="bk-match champ" id="bk-final" onclick="openMatchDetail('fin')">
-          <div class="bk-match-label">🏆 Champions Trophy Final</div>
-          <div class="bk-team-row"><span class="bk-team-name" id="bk-fin-h">Winner Semi 1</span><span class="bk-team-score" id="bk-fin-sh">-</span></div>
-          <div class="bk-divider"></div>
-          <div class="bk-team-row"><span class="bk-team-name" id="bk-fin-a">Winner Semi 2</span><span class="bk-team-score" id="bk-fin-sa">-</span></div>
-          <div class="bk-status" id="bk-fin-st">Pre-Match</div>
-          <div style="text-align:center;margin-top:6px;"><a class="stream-link" id="sl-fin" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="width:11px;height:11px;fill:currentColor;vertical-align:middle;"><path d="M8 5v14l11-7z"/></svg> Watch Live</a></div>
-        </div>
-        <!-- Challengers Final -->
-        <div class="bk-match challengers" id="bk-3rd" onclick="openMatchDetail('3rd')">
-          <div class="bk-match-label">🥉 Challengers Final</div>
-          <div class="bk-team-row"><span class="bk-team-name" id="bk-3rd-h">Loser Semi 1</span><span class="bk-team-score" id="bk-3rd-sh">-</span></div>
-          <div class="bk-divider"></div>
-          <div class="bk-team-row"><span class="bk-team-name" id="bk-3rd-a">Loser Semi 2</span><span class="bk-team-score" id="bk-3rd-sa">-</span></div>
-          <div class="bk-status" id="bk-3rd-st">Pre-Match</div>
-          <div style="text-align:center;margin-top:6px;"><a class="stream-link" id="sl-3rd" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="width:11px;height:11px;fill:currentColor;vertical-align:middle;"><path d="M8 5v14l11-7z"/></svg> Watch Live</a></div>
-        </div>
-      </div>
+          <!-- Left: Semis (top two) -->
+          <div class="br-col-semis">
+            <!-- SF1 -->
+            <div class="bk-match" id="bk-sf1" onclick="openMatchDetail('sf1')">
+              <div class="bk-match-label">🏅 Semi-Final 1 · 2:15 PM</div>
+              <div class="bk-team-row"><span class="bk-team-name" id="bk-sf1-h">Grp A Winner</span><span class="bk-team-score" id="bk-sf1-sh">-</span></div>
+              <div class="bk-divider"></div>
+              <div class="bk-team-row"><span class="bk-team-name" id="bk-sf1-a">Q2 Winner</span><span class="bk-team-score" id="bk-sf1-sa">-</span></div>
+              <div class="bk-status" id="bk-sf1-st">Pre-Match</div>
+              <div style="text-align:center;margin-top:6px;"><a class="stream-link" id="sl-sf1" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="width:11px;height:11px;fill:currentColor;vertical-align:middle;"><path d="M8 5v14l11-7z"/></svg> Watch Live</a></div>
+            </div>
+            <!-- SF2 -->
+            <div class="bk-match" id="bk-sf2" onclick="openMatchDetail('sf2')">
+              <div class="bk-match-label">🏅 Semi-Final 2 · 2:15 PM</div>
+              <div class="bk-team-row"><span class="bk-team-name" id="bk-sf2-h">Grp B Winner</span><span class="bk-team-score" id="bk-sf2-sh">-</span></div>
+              <div class="bk-divider"></div>
+              <div class="bk-team-row"><span class="bk-team-name" id="bk-sf2-a">Q1 Winner</span><span class="bk-team-score" id="bk-sf2-sa">-</span></div>
+              <div class="bk-status" id="bk-sf2-st">Pre-Match</div>
+              <div style="text-align:center;margin-top:6px;"><a class="stream-link" id="sl-sf2" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="width:11px;height:11px;fill:currentColor;vertical-align:middle;"><path d="M8 5v14l11-7z"/></svg> Watch Live</a></div>
+            </div>
+          </div>
 
+          <!-- Connector lines (gold) -->
+          <div class="br-col-connectors">
+            <div class="br-conn" style="height:100%;">
+              <div class="br-conn-top"></div>
+              <div class="br-conn-mid-h"></div>
+              <div class="br-conn-bot"></div>
+            </div>
+          </div>
+
+          <!-- Right: Champions Final -->
+          <div class="br-col-finals" style="justify-content:center;">
+            <div class="bk-match champ" id="bk-final" onclick="openMatchDetail('fin')">
+              <div class="bk-match-label">🏆 Champions Trophy Final · 4:10 PM</div>
+              <div class="bk-team-row"><span class="bk-team-name" id="bk-fin-h">Winner Semi 1</span><span class="bk-team-score" id="bk-fin-sh">-</span></div>
+              <div class="bk-divider"></div>
+              <div class="bk-team-row"><span class="bk-team-name" id="bk-fin-a">Winner Semi 2</span><span class="bk-team-score" id="bk-fin-sa">-</span></div>
+              <div class="bk-status" id="bk-fin-st">Pre-Match</div>
+              <div style="text-align:center;margin-top:6px;"><a class="stream-link" id="sl-fin" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="width:11px;height:11px;fill:currentColor;vertical-align:middle;"><path d="M8 5v14l11-7z"/></svg> Watch Live</a></div>
+            </div>
+          </div>
+
+        </div><!-- /champs bracket-grid -->
+
+        <!-- CHALLENGERS BRACKET (bottom half) -->
+        <div style="font-size:0.6rem;font-weight:700;letter-spacing:2px;color:rgba(100,160,255,0.55);text-transform:uppercase;margin-bottom:10px;">🥉 Challengers Path</div>
+        <div class="bracket-grid">
+
+          <!-- Left: Loser slots (static labels — JS updates names in the final card) -->
+          <div class="br-col-semis">
+            <div class="bk-match" style="cursor:default;border-color:rgba(100,160,255,0.18);background:rgba(100,160,255,0.03);">
+              <div class="bk-match-label" style="color:#7ab0ff;">↘ Loser Semi-Final 1</div>
+              <div class="bk-team-row"><span class="bk-team-name" style="color:var(--muted);font-style:italic;">TBD</span></div>
+            </div>
+            <div class="bk-match" style="cursor:default;border-color:rgba(100,160,255,0.18);background:rgba(100,160,255,0.03);">
+              <div class="bk-match-label" style="color:#7ab0ff;">↘ Loser Semi-Final 2</div>
+              <div class="bk-team-row"><span class="bk-team-name" style="color:var(--muted);font-style:italic;">TBD</span></div>
+            </div>
+          </div>
+
+          <!-- Connector lines (blue) -->
+          <div class="br-col-connectors">
+            <div class="br-conn blue" style="height:100%;">
+              <div class="br-conn-top"></div>
+              <div class="br-conn-mid-h"></div>
+              <div class="br-conn-bot"></div>
+            </div>
+          </div>
+
+          <!-- Right: Challengers Final -->
+          <div class="br-col-finals" style="justify-content:center;">
+            <div class="bk-match challengers" id="bk-3rd" onclick="openMatchDetail('3rd')">
+              <div class="bk-match-label">🥉 Challengers Final · 3:20 PM</div>
+              <div class="bk-team-row"><span class="bk-team-name" id="bk-3rd-h">Loser Semi 1</span><span class="bk-team-score" id="bk-3rd-sh">-</span></div>
+              <div class="bk-divider"></div>
+              <div class="bk-team-row"><span class="bk-team-name" id="bk-3rd-a">Loser Semi 2</span><span class="bk-team-score" id="bk-3rd-sa">-</span></div>
+              <div class="bk-status" id="bk-3rd-st">Pre-Match</div>
+              <div style="text-align:center;margin-top:6px;"><a class="stream-link" id="sl-3rd" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="width:11px;height:11px;fill:currentColor;vertical-align:middle;"><path d="M8 5v14l11-7z"/></svg> Watch Live</a></div>
+            </div>
+          </div>
+
+        </div><!-- /challengers bracket-grid -->
+
+      </div><!-- /bracket-wrap -->
     </div><!-- /ko-section -->
   </div>
 
@@ -318,19 +410,26 @@ import { getDatabase, ref, onValue }      from 'https://www.gstatic.com/firebase
 const STREAM_URL = 'https://www.youtube.com/@ckscfootballclub';
 
 const MATCHES=[
-  {id:'gsa1',label:'R1 · Fld 3',home:'MD Strikers',away:'Washington Khalazis',time:'9:00 AM',group:'A'},
-  {id:'gsb1',label:'R1 · Fld 4',home:'Charlotte Minnals',away:'CKSC Warriors',time:'9:00 AM',group:'B'},
-  {id:'gsa2',label:'R2 · Fld 3',home:'MD Strikers',away:'NY Challengers',time:'10:20 AM',group:'A'},
-  {id:'gsb2',label:'R2 · Fld 4',home:'Charlotte Minnals',away:'CKSC Gladiators',time:'10:20 AM',group:'B'},
-  {id:'gsa3',label:'R3 · Fld 3',home:'Washington Khalazis',away:'NY Challengers',time:'11:40 AM',group:'A'},
-  {id:'gsb3',label:'R3 · Fld 4',home:'CKSC Warriors',away:'CKSC Gladiators',time:'11:40 AM',group:'B'},
-  {id:'sf1', label:'Semi 1 · Fld 3A',home:'Winner Grp A',away:'Runner-Up Grp B',time:'1:00 PM',group:'KO'},
-  {id:'sf2', label:'Semi 2 · Fld 4A',home:'Winner Grp B',away:'Runner-Up Grp A',time:'1:00 PM',group:'KO'},
-  {id:'3rd', label:'3rd Place · Fld 4A',home:'Loser Semi 1',away:'Loser Semi 2',time:'2:45 PM',group:'KO'},
-  {id:'fin', label:'FINAL · Fld 3A',home:'Winner Semi 1',away:'Winner Semi 2',time:'2:45 PM',group:'KO'}
+  // Group A — Field 3A
+  {id:'gsa1',label:'M1 · R1 · Fld 3A',home:'CKSC Warriors',    away:'Charlotte Minnals',time:'10:00 AM',group:'A'},
+  {id:'gsa2',label:'M3 · R2 · Fld 3A',home:'CKSC Warriors',    away:'Khalazis',         time:'10:55 AM',group:'A'},
+  {id:'gsa3',label:'M5 · R3 · Fld 3A',home:'Khalazis',         away:'Charlotte Minnals',time:'11:50 AM',group:'A'},
+  // Group B — Field 3B
+  {id:'gsb1',label:'M2 · R1 · Fld 3B',home:'CKSC Gladiators',  away:'NY Challengers',   time:'10:00 AM',group:'B'},
+  {id:'gsb2',label:'M4 · R2 · Fld 3B',home:'MD Strikers',      away:'NY Challengers',   time:'10:55 AM',group:'B'},
+  {id:'gsb3',label:'M6 · R3 · Fld 3B',home:'CKSC Gladiators',  away:'MD Strikers',      time:'11:50 AM',group:'B'},
+  // Qualifiers
+  {id:'q1',  label:'M7 · Q1 · Fld 3A',home:'Grp A Runner-Up',  away:'Grp B 3rd Place',  time:'1:15 PM', group:'KO'},
+  {id:'q2',  label:'M8 · Q2 · Fld 3B',home:'Grp B Runner-Up',  away:'Grp A 3rd Place',  time:'1:15 PM', group:'KO'},
+  // Semi-Finals
+  {id:'sf1', label:'M9 · SF1 · Fld 3A',home:'Grp A Winner',    away:'Q2 Winner',        time:'2:15 PM', group:'KO'},
+  {id:'sf2', label:'M10 · SF2 · Fld 3B',home:'Grp B Winner',   away:'Q1 Winner',        time:'2:15 PM', group:'KO'},
+  // Finals
+  {id:'3rd', label:'M11 · Challengers Final · Fld 3A',home:'Runner-Up SF1',away:'Runner-Up SF2',time:'3:20 PM',group:'KO'},
+  {id:'fin', label:'M12 · Champions Final · Fld 3A', home:'Winner SF1',  away:'Winner SF2',  time:'4:10 PM', group:'KO'}
 ];
-const GROUP_A_TEAMS=['MD Strikers','Washington Khalazis','NY Challengers'];
-const GROUP_B_TEAMS=['Charlotte Minnals','CKSC Warriors','CKSC Gladiators'];
+const GROUP_A_TEAMS=['CKSC Warriors','Khalazis','Charlotte Minnals'];
+const GROUP_B_TEAMS=['CKSC Gladiators','MD Strikers','NY Challengers'];
 let scores={};
 let playerStats=[];
 
@@ -440,7 +539,7 @@ function renderGroupScores(){
 }
 
 function renderBracket(){
-  ['sf1','sf2','3rd','fin'].forEach(id=>{
+  ['q1','q2','sf1','sf2','3rd','fin'].forEach(id=>{
     const sc=scores[id]||{h:'-',a:'-',status:'Pre-Match'};
     const isLive=sc.status==='Live',isFT=sc.status==='FT';
     const prefix=id==='fin'?'bk-fin':id==='3rd'?'bk-3rd':'bk-'+id;

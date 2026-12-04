@@ -255,20 +255,26 @@ const app = initializeApp(firebaseConfig);
 const db  = getDatabase(app);
 
 const MATCHES = [
-  {id:'gsa1', label:'R1 · 9:00 AM',       home:'MD Strikers',        away:'Washington Khalazis', group:'a', ko:false},
-  {id:'gsa2', label:'R2 · 10:20 AM',      home:'MD Strikers',        away:'NY Challengers',      group:'a', ko:false},
-  {id:'gsa3', label:'R3 · 11:40 AM',      home:'Washington Khalazis',away:'NY Challengers',      group:'a', ko:false},
-  {id:'gsb1', label:'R1 · 9:00 AM',       home:'Charlotte Minnals',  away:'CKSC Warriors',       group:'b', ko:false},
-  {id:'gsb2', label:'R2 · 10:20 AM',      home:'Charlotte Minnals',  away:'CKSC Gladiators',     group:'b', ko:false},
-  {id:'gsb3', label:'R3 · 11:40 AM',      home:'CKSC Warriors',      away:'CKSC Gladiators',     group:'b', ko:false},
-  {id:'sf1',  label:'Semi 1 · 1:00 PM',   home:'Winner Grp A',       away:'Runner-Up Grp B',     group:'ko',ko:true},
-  {id:'sf2',  label:'Semi 2 · 1:00 PM',   home:'Winner Grp B',       away:'Runner-Up Grp A',     group:'ko',ko:true},
-  {id:'3rd',  label:'3rd Place · 2:45 PM',home:'Loser Semi 1',       away:'Loser Semi 2',        group:'ko',ko:true},
-  {id:'fin',  label:'FINAL · 2:45 PM',    home:'Winner Semi 1',      away:'Winner Semi 2',       group:'ko',ko:true},
+  // Group A — Field 3A
+  {id:'gsa1', label:'M1 · R1 · 10:00 AM', home:'CKSC Warriors',    away:'Charlotte Minnals', group:'a', ko:false},
+  {id:'gsa2', label:'M3 · R2 · 10:55 AM', home:'CKSC Warriors',    away:'Khalazis',          group:'a', ko:false},
+  {id:'gsa3', label:'M5 · R3 · 11:50 AM', home:'Khalazis',         away:'Charlotte Minnals', group:'a', ko:false},
+  // Group B — Field 3B
+  {id:'gsb1', label:'M2 · R1 · 10:00 AM', home:'CKSC Gladiators',  away:'NY Challengers',    group:'b', ko:false},
+  {id:'gsb2', label:'M4 · R2 · 10:55 AM', home:'MD Strikers',      away:'NY Challengers',    group:'b', ko:false},
+  {id:'gsb3', label:'M6 · R3 · 11:50 AM', home:'CKSC Gladiators',  away:'MD Strikers',       group:'b', ko:false},
+  // Qualifiers
+  {id:'q1',   label:'M7 · Q1 · 1:15 PM',  home:'Grp A Runner-Up',  away:'Grp B 3rd Place',   group:'ko',ko:true},
+  {id:'q2',   label:'M8 · Q2 · 1:15 PM',  home:'Grp B Runner-Up',  away:'Grp A 3rd Place',   group:'ko',ko:true},
+  // Semi-Finals
+  {id:'sf1',  label:'M9 · SF1 · 2:15 PM', home:'Grp A Winner',     away:'Q2 Winner',         group:'ko',ko:true},
+  {id:'sf2',  label:'M10 · SF2 · 2:15 PM',home:'Grp B Winner',     away:'Q1 Winner',         group:'ko',ko:true},
+  {id:'3rd',  label:'M11 · Challengers Final · 3:20 PM',home:'Runner-Up SF1',away:'Runner-Up SF2',group:'ko',ko:true},
+  {id:'fin',  label:'M12 · Champions Final · 4:10 PM', home:'Winner SF1',  away:'Winner SF2',  group:'ko',ko:true},
 ];
 
-const GROUP_A_TEAMS = ['MD Strikers','Washington Khalazis','NY Challengers'];
-const GROUP_B_TEAMS = ['Charlotte Minnals','CKSC Warriors','CKSC Gladiators'];
+const GROUP_A_TEAMS = ['CKSC Warriors','Khalazis','Charlotte Minnals'];
+const GROUP_B_TEAMS = ['CKSC Gladiators','MD Strikers','NY Challengers'];
 
 let liveScores = {};
 
