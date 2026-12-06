@@ -543,13 +543,18 @@ function renderGroupScores(){
 function renderBracket(){
   ['q1','q2','sf1','sf2','3rd','fin'].forEach(id=>{
     const sc=scores[id]||{h:'-',a:'-',status:'Pre-Match'};
+    const m=MATCHES.find(x=>x.id===id);
     const isLive=sc.status==='Live',isFT=sc.status==='FT';
     const prefix=id==='fin'?'bk-fin':id==='3rd'?'bk-3rd':'bk-'+id;
     const sh=document.getElementById(prefix+'-sh');
     const sa=document.getElementById(prefix+'-sa');
     const st=document.getElementById(prefix+'-st');
+    const hn=document.getElementById(prefix+'-h');
+    const an=document.getElementById(prefix+'-a');
     if(sh)sh.textContent=sc.h;
     if(sa)sa.textContent=sc.a;
+    if(hn&&m)hn.textContent=m.home;
+    if(an&&m)an.textContent=m.away;
     if(st)st.innerHTML=isLive?'<span class="bk-live"><span class="live-dot"></span>LIVE</span>':isFT?(id==='fin'?'✓ Full Time 🏆':id==='3rd'?'✓ Full Time 🥉':'✓ Full Time'):'Pre-Match';
   });
 }
@@ -712,7 +717,26 @@ window.closeMatchDetail=function(){
 };
 document.addEventListener('keydown',function(e){if(e.key==='Escape')window.closeMatchDetail();});
 
+// ── RESOLVE KO TEAM NAMES ──
+function resolveKOTeams(){
+  const grpA=computeStandings('A');
+  const grpB=computeStandings('B');
+  function winner(id){const sc=scores[id];if(!sc||sc.status!=='FT')return null;const h=sc.h==='-'?0:+sc.h,a=sc.a==='-'?0:+sc.a;const m=MATCHES.find(x=>x.id===id);return h>a?m.home:h<a?m.away:null;}
+  function loser(id){ const sc=scores[id];if(!sc||sc.status!=='FT')return null;const h=sc.h==='-'?0:+sc.h,a=sc.a==='-'?0:+sc.a;const m=MATCHES.find(x=>x.id===id);return h<a?m.home:h>a?m.away:null;}
+  function set(id,home,away){const m=MATCHES.find(x=>x.id===id);if(m){if(home)m.home=home;if(away)m.away=away;}}
+  set('q1',grpA[1]?.name||'Grp A 2nd',grpB[2]?.name||'Grp B 3rd');
+  set('q2',grpB[1]?.name||'Grp B 2nd',grpA[2]?.name||'Grp A 3rd');
+  const q1w=winner('q1')||'Q1 Winner', q2w=winner('q2')||'Q2 Winner';
+  set('sf1',grpA[0]?.name||'Grp A Winner',q2w);
+  set('sf2',grpB[0]?.name||'Grp B Winner',q1w);
+  const sf1w=winner('sf1')||'Winner SF1', sf2w=winner('sf2')||'Winner SF2';
+  const sf1l=loser('sf1')||'Runner-Up SF1', sf2l=loser('sf2')||'Runner-Up SF2';
+  set('fin',sf1w,sf2w);
+  set('3rd',sf1l,sf2l);
+}
+
 function renderAll(){
+  resolveKOTeams();
   renderStandings();
   renderGroupScores();
   renderBracket();

@@ -181,7 +181,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     <div class="phase-label">Group B — Field 4</div>
     <div id="cards-group-b"></div>
     <div class="phase-label">Knockout Stage</div>
-    <div id="cards-ko"></div>
+    <div id="cards-group-ko"></div>
     <div class="reset-section">
       <button class="reset-btn" onclick="confirmReset()">Reset All Scores</button>
     </div>
@@ -348,8 +348,42 @@ function renderStandings(){
   });
 }
 
+// ── RESOLVE KO TEAM NAMES FROM STANDINGS & RESULTS ──
+function resolveKOTeams(){
+  const grpA = calcStandings(GROUP_A_TEAMS, ['gsa1','gsa2','gsa3']);
+  const grpB = calcStandings(GROUP_B_TEAMS, ['gsb1','gsb2','gsb3']);
+
+  // Helper: get winner/loser of a match
+  function winner(id){ const sc=getScore(id); if(sc.status!=='FT') return null; const h=sc.h==='-'?0:+sc.h,a=sc.a==='-'?0:+sc.a; const m=MATCHES.find(x=>x.id===id); return h>a?m.home:h<a?m.away:null; }
+  function loser(id){  const sc=getScore(id); if(sc.status!=='FT') return null; const h=sc.h==='-'?0:+sc.h,a=sc.a==='-'?0:+sc.a; const m=MATCHES.find(x=>x.id===id); return h<a?m.home:h>a?m.away:null; }
+
+  function set(id,home,away){
+    const m=MATCHES.find(x=>x.id===id);
+    if(m){ if(home) m.home=home; if(away) m.away=away; }
+  }
+
+  // Qualifiers
+  set('q1', grpA[1]?.name||'Grp A 2nd', grpB[2]?.name||'Grp B 3rd');
+  set('q2', grpB[1]?.name||'Grp B 2nd', grpA[2]?.name||'Grp A 3rd');
+
+  // Semis
+  const q1w = winner('q1')||'Q1 Winner';
+  const q2w = winner('q2')||'Q2 Winner';
+  set('sf1', grpA[0]?.name||'Grp A Winner', q2w);
+  set('sf2', grpB[0]?.name||'Grp B Winner', q1w);
+
+  // Finals
+  const sf1w = winner('sf1')||'Winner SF1';
+  const sf2w = winner('sf2')||'Winner SF2';
+  const sf1l = loser('sf1')||'Runner-Up SF1';
+  const sf2l = loser('sf2')||'Runner-Up SF2';
+  set('fin', sf1w, sf2w);
+  set('3rd', sf1l, sf2l);
+}
+
 // ── MATCH CARDS ──
 function renderAllCards(){
+  resolveKOTeams();
   ['a','b','ko'].forEach(g => {
     const c = document.getElementById('cards-group-'+g);
     c.innerHTML='';
