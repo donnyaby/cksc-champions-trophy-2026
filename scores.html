@@ -498,8 +498,10 @@ function computeStandings(group){
   matchIds.forEach(id=>{
     const m=MATCHES.find(x=>x.id===id);
     const sc=scores[id];
-    if(!sc||sc.h==='-'||sc.a==='-')return;
-    const h=parseInt(sc.h)||0,a=parseInt(sc.a)||0;
+    if(!sc||sc.status==='Pre-Match'||!sc.status)return;
+    if(sc.status!=='FT'&&sc.status!=='HT')return;
+    const h=sc.h==='-'?0:parseInt(sc.h)||0;
+    const a=sc.a==='-'?0:parseInt(sc.a)||0;
     stat[m.home].gf+=h;stat[m.home].ga+=a;
     stat[m.away].gf+=a;stat[m.away].ga+=h;
     if(h>a){stat[m.home].w++;stat[m.home].pts+=3;stat[m.away].l++;}

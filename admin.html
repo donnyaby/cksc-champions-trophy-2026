@@ -315,8 +315,10 @@ function calcStandings(teams, matchIds){
     const sc = getScore(id);
     const m  = MATCHES.find(x=>x.id===id);
     if(!m) return;
-    const h = parseInt(sc.h), a = parseInt(sc.a);
-    if(isNaN(h)||isNaN(a)) return;
+    if(!sc.status||sc.status==='Pre-Match'||sc.status==='Live') return;
+    if(sc.status!=='FT'&&sc.status!=='HT') return;
+    const h = sc.h==='-' ? 0 : parseInt(sc.h)||0;
+    const a = sc.a==='-' ? 0 : parseInt(sc.a)||0;
     table[m.home].gf+=h; table[m.home].ga+=a;
     table[m.away].gf+=a; table[m.away].ga+=h;
     if(h>a){ table[m.home].w++; table[m.away].l++; }
