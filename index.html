@@ -1525,67 +1525,58 @@ if('serviceWorker' in navigator){
   <button onclick="event.stopPropagation();dismissHighlights()" style="position:absolute;bottom:36px;right:36px;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.35);color:rgba(255,255,255,0.8);padding:10px 24px;border-radius:4px;font-size:12px;letter-spacing:2px;cursor:pointer;font-family:inherit;">CLOSE ›</button>
 </div>
 
-<!-- TEASER VIDEO OVERLAY — triggered by button -->
-<div id="teaser-overlay" style="position:fixed;inset:0;z-index:99999;background:#000;display:none;align-items:center;justify-content:center;cursor:pointer;" onclick="teaserClick(event)">
-  <video id="teaser-video" src="assets/CCT2026-web.mp4" playsinline preload="auto" style="position:fixed;top:0;left:0;width:100vw;height:100vh;object-fit:cover;" onended="dismissTeaser()"></video>
-  <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.4) 0%,transparent 50%);pointer-events:none;"></div>
-  <div id="teaser-play-prompt" style="position:absolute;display:flex;flex-direction:column;align-items:center;gap:16px;z-index:2;">
-    <div style="width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.6);display:flex;align-items:center;justify-content:center;">
-      <div style="width:0;height:0;border-style:solid;border-width:14px 0 14px 24px;border-color:transparent transparent transparent #fff;margin-left:4px;"></div>
+<!-- WINNERS OVERLAY -->
+<canvas id="winners-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:99998;display:none;"></canvas>
+<div id="winners-overlay" style="position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:#060d1f;">
+  <div style="position:relative;z-index:3;text-align:center;padding:0 24px;max-width:560px;width:100%;display:flex;flex-direction:column;align-items:center;">
+    <div style="font-size:11px;font-weight:700;letter-spacing:4px;color:rgba(184,150,107,0.6);text-transform:uppercase;margin-bottom:14px;font-family:inherit;">CKSC Champions Trophy 2026 &middot; Apex NC</div>
+    <div style="width:100%;max-width:480px;position:relative;margin-bottom:18px;border-radius:10px;overflow:hidden;box-shadow:0 0 40px rgba(232,200,110,0.18),0 0 0 1px rgba(232,200,110,0.15);">
+      <img src="assets/ny-challengers.jpg" alt="NY Challengers" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center 20%;">
+      <div style="position:absolute;bottom:0;left:0;right:0;height:55%;background:linear-gradient(to bottom,transparent,rgba(6,13,31,0.95));pointer-events:none;"></div>
     </div>
-    <div style="color:rgba(255,255,255,0.8);font-size:12px;letter-spacing:2px;font-family:Arial,sans-serif;">TAP TO PLAY</div>
+    <div style="font-size:11px;font-weight:700;letter-spacing:3px;color:#e8c86e;text-transform:uppercase;margin-bottom:8px;font-family:inherit;">Champions Trophy Winners</div>
+    <div style="font-size:clamp(1.8rem,6vw,2.6rem);font-weight:900;color:#fff;line-height:1.08;text-shadow:0 0 60px rgba(232,200,110,0.6),0 2px 20px rgba(0,0,0,0.8);margin-bottom:5px;font-family:inherit;">New York<br>Challengers</div>
+    <div style="font-size:10px;color:rgba(232,200,110,0.45);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;font-family:inherit;">Carolina Champions Trophy 2026</div>
+    <div style="width:48px;height:2px;background:linear-gradient(90deg,transparent,rgba(184,150,107,0.5),transparent);margin:0 auto 18px;"></div>
+    <div style="background:rgba(100,160,255,0.07);border:1px solid rgba(100,160,255,0.22);border-radius:10px;padding:14px 28px;margin-bottom:20px;width:100%;max-width:360px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:3px;color:#7ab0ff;text-transform:uppercase;margin-bottom:6px;font-family:inherit;">Challengers Trophy Winners</div>
+      <div style="font-size:clamp(1.2rem,3.5vw,1.6rem);font-weight:800;color:#c8deff;text-shadow:0 0 24px rgba(100,160,255,0.3);font-family:inherit;">MD Strikers</div>
+      <div style="font-size:10px;color:rgba(100,160,255,0.4);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px;font-family:inherit;">Challengers Final &middot; 2026</div>
+    </div>
+    <button onclick="dismissWinners()" style="background:transparent;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.4);font-size:11px;letter-spacing:2.5px;padding:9px 28px;border-radius:4px;cursor:pointer;text-transform:uppercase;font-family:inherit;">SKIP</button>
   </div>
-  <button id="teaser-unmute-btn" onclick="event.stopPropagation();toggleMute()" style="position:absolute;bottom:36px;left:36px;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.35);color:#fff;width:44px;height:44px;border-radius:50%;font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center;">🔇</button>
-  <button onclick="event.stopPropagation();dismissTeaser()" style="position:absolute;bottom:36px;right:36px;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.35);color:rgba(255,255,255,0.8);padding:10px 24px;border-radius:4px;font-size:12px;letter-spacing:2px;cursor:pointer;font-family:inherit;">SKIP ›</button>
 </div>
 <script>
-// Auto-launch on first visit only
-window.addEventListener('load', function(){
-  if(localStorage.getItem('cct2026_teaser_seen')) return;
-  localStorage.setItem('cct2026_teaser_seen','1');
-  var v=document.getElementById('teaser-video');
-  var overlay=document.getElementById('teaser-overlay');
-  overlay.style.display='flex';
-  v.muted=true; // required for autoplay
-  v.currentTime=0;
-  v.play().then(function(){
-    document.getElementById('teaser-play-prompt').style.display='none';
-    document.getElementById('teaser-unmute-btn').style.display='flex';
-  }).catch(function(){
-    document.getElementById('teaser-play-prompt').style.display='flex';
-  });
+// Winners overlay confetti
+var _wCanvas=document.getElementById('winners-canvas');
+var _wCtx=_wCanvas.getContext('2d');
+var _wPieces=[];var _wRaf=null;
+function _wResize(){_wCanvas.width=window.innerWidth;_wCanvas.height=window.innerHeight;}
+function _wInitConfetti(){
+  _wResize();window.addEventListener('resize',_wResize);
+  var G=['#e8c86e','#f5d78a','#c9933a','#fff3b0','#d4a853','#ffe066','#ffd700','#f0c040','#ffffff'];
+  _wPieces=[];
+  for(var i=0;i<220;i++){_wPieces.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight-window.innerHeight,vx:(Math.random()-0.5)*2.5,vy:Math.random()*2.5+1.2,w:Math.random()*10+4,h:Math.random()*5+2,color:G[Math.floor(Math.random()*G.length)],angle:Math.random()*Math.PI*2,spin:(Math.random()-0.5)*0.12,alpha:0.65+Math.random()*0.35,shape:Math.random()>0.6?'circle':'rect'});}
+  _wAnimate();
+}
+function _wAnimate(){
+  _wCtx.clearRect(0,0,_wCanvas.width,_wCanvas.height);
+  _wPieces.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.angle+=p.spin;if(p.y>_wCanvas.height+20){p.y=-20;p.x=Math.random()*_wCanvas.width;}_wCtx.save();_wCtx.globalAlpha=p.alpha;_wCtx.translate(p.x,p.y);_wCtx.rotate(p.angle);_wCtx.fillStyle=p.color;if(p.shape==='circle'){_wCtx.beginPath();_wCtx.arc(0,0,p.w/2,0,Math.PI*2);_wCtx.fill();}else{_wCtx.fillRect(-p.w/2,-p.h/2,p.w,p.h);}_wCtx.restore();});
+  _wRaf=requestAnimationFrame(_wAnimate);
+}
+function dismissWinners(){
+  var el=document.getElementById('winners-overlay');
+  var cv=document.getElementById('winners-canvas');
+  el.style.opacity='0';el.style.transition='opacity 0.8s';
+  setTimeout(function(){el.style.display='none';cv.style.display='none';el.style.opacity='1';el.style.transition='';if(_wRaf)cancelAnimationFrame(_wRaf);},800);
+}
+// Auto-launch once per visit
+window.addEventListener('load',function(){
+  var el=document.getElementById('winners-overlay');
+  var cv=document.getElementById('winners-canvas');
+  el.style.display='flex';cv.style.display='block';
+  _wInitConfetti();
 });
-function showTeaser(){
-  var overlay=document.getElementById('teaser-overlay');
-  var v=document.getElementById('teaser-video');
-  overlay.style.display='flex';
-  document.getElementById('teaser-play-prompt').style.display='flex';
-  document.getElementById('teaser-unmute-btn').style.display='none';
-  v.currentTime=0;
-  v.muted=false;
-  v.volume=1.0;
-  v.play().then(function(){
-    document.getElementById('teaser-play-prompt').style.display='none';
-  }).catch(function(){});
-}
-function teaserClick(e){
-  var v=document.getElementById('teaser-video');
-  if(v.paused){ v.play(); document.getElementById('teaser-play-prompt').style.display='none'; }
-}
-function toggleMute(){
-  var v=document.getElementById('teaser-video');
-  var btn=document.getElementById('teaser-unmute-btn');
-  v.muted=!v.muted;
-  btn.innerHTML=v.muted?'🔇':'🔊';
-}
-function dismissTeaser(){
-  var el=document.getElementById('teaser-overlay');
-  var v=document.getElementById('teaser-video');
-  v.pause();
-  el.style.opacity='0';
-  el.style.transition='opacity 0.8s';
-  setTimeout(function(){ el.style.display='none'; el.style.opacity='1'; el.style.transition=''; },800);
-}
 function showHighlights(){
   var overlay=document.getElementById('highlights-overlay');
   var v=document.getElementById('highlights-video');
