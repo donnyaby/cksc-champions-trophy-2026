@@ -504,7 +504,7 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
   <a href="#about" onclick="closeMenu()">&#127942; About</a>
 </div>
 <!-- HERO -->
-<section class="hero" id="home">
+<section class="hero" id="home-hero" style="display:none">
   <img class="hero-player" src="assets/player-silhouette.jpg" alt="">
 
   <div class="hero-inner">
@@ -607,18 +607,19 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
     </div>
   </div>
 </div>
-<!-- RECAP & GALLERY -->
-<section id="recap">
+<!-- RECAP & GALLERY (now the first section: landing page removed) -->
+<div id="home"></div>
+<section id="recap" style="padding-top:40px">
   <div class="section">
     <div class="section-head"><span class="eyebrow">Tournament Recap &middot; December 6, 2026</span><h2>That&rsquo;s a Wrap, Carolina Champions Trophy 2026</h2><p>Six clubs, one unforgettable day at Pleasant Park. Congratulations to our champions and runners-up, and thank you to every team, sponsor and supporter.</p></div>
     <div class="recap-grid">
       <div class="trophy-card champ">
-        <img src="assets/ny-challengers-trophy.png" alt="New York Challengers with the Champions Trophy">
-        <div class="tc-body"><div class="tc-label">Champions Trophy Winners</div><div class="tc-name">New York Challengers</div><div class="tc-runner"><img src="assets/gallery/thumb/CCT2026-Photo-02.jpg" alt="Charlotte Minnals with the runners-up trophy" loading="lazy"><div><span>Runners-up</span><strong>Charlotte Minnals</strong></div></div></div>
+        <img src="assets/assets/ny-challengers-trophy.png" alt="New York Challengers with the Champions Trophy">
+        <div class="tc-body"><div class="tc-label">Champions Trophy Winners</div><div class="tc-name">New York Challengers</div><div class="tc-runner"><img src="assets/assets/gallery/thumb/CCT2026-Photo-02.jpg" alt="Charlotte Minnals with the runners-up trophy" loading="lazy"><div><span>Runners-up</span><strong>Charlotte Minnals</strong></div></div></div>
       </div>
       <div class="trophy-card">
-        <img src="assets/md-strikers-winners.png" alt="MD Strikers, Challengers Trophy winners">
-        <div class="tc-body"><div class="tc-label">Challengers Trophy Winners</div><div class="tc-name">MD Strikers</div><div class="tc-runner"><img src="assets/gallery/thumb/CCT2026-Photo-09.jpg" alt="CKSC Warriors team" loading="lazy" style="object-position:center 40%"><div><span>Runners-up</span><strong>CKSC Warriors</strong></div></div></div>
+        <img src="assets/assets/md-strikers-winners.png" alt="MD Strikers, Challengers Trophy winners">
+        <div class="tc-body"><div class="tc-label">Challengers Trophy Winners</div><div class="tc-name">MD Strikers</div><div class="tc-runner"><img src="assets/assets/gallery/thumb/CCT2026-Photo-09.jpg" alt="CKSC Warriors team" loading="lazy" style="object-position:center 40%"><div><span>Runners-up</span><strong>CKSC Warriors</strong></div></div></div>
       </div>
     </div>
     <p class="recap-thanks">Thank you CKSC Warriors, CKSC Gladiators, Khalazis, Charlotte Minnals, MD Strikers and NY Challengers for making the second annual Carolina Champions Trophy a grand success. See you next year!</p>
@@ -628,7 +629,7 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
     </div>
     <div class="photog-card">
       <span>Official Event Photography</span>
-      <img src="assets/sudheer-photography.png" alt="Sudheer K Arimbra Photography" loading="lazy">
+      <img src="assets/assets/sudheer-photography.png" alt="Sudheer K Arimbra Photography" loading="lazy">
       <p>Thank you for capturing every moment of the tournament. Please credit the photographer when you share these photos.</p>
     </div>
     <div class="gallery-bar" id="gallery">
@@ -658,7 +659,7 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
   <div class="lb-stage"><img id="lbImg" alt=""></div>
   <div class="lb-bar"><span id="lbCount"></span><span class="lb-credit">Photo: Sudheer K Arimbra Photography</span><a class="lb-dl" id="lbDl" href="#" download>&#11015; Download photo</a></div>
 </div>
-<script src="assets/gallery/gallery-data.js"></script>
+<script src="assets/assets/gallery/gallery-data.js"></script>
 <script>
 (function(){
   var data=(window.CCT_GALLERY||[]).slice(), grid=document.getElementById('galleryGrid'), cur=[], idx=0, filter='all', team='all';
@@ -668,7 +669,7 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
     grid.innerHTML='';
     cur.forEach(function(p,i){
       var f=document.createElement('figure'); f.className='g-item'; f.tabIndex=0;
-      f.innerHTML='<img loading="lazy" decoding="async" width="'+p.w+'" height="'+p.h+'" src="assets/gallery/thumb/'+p.n+'" alt="'+p.a+'"><a class="g-dl" href="assets/gallery/web/'+p.n+'" download="'+p.n+'" aria-label="Download photo" title="Download">&#11015;</a>';
+      f.innerHTML='<img loading="lazy" decoding="async" width="'+p.w+'" height="'+p.h+'" src="assets/assets/gallery/thumb/'+p.n+'" alt="'+p.a+'"><a class="g-dl" href="assets/assets/gallery/web/'+p.n+'" download="'+p.n+'" aria-label="Download photo" title="Download">&#11015;</a>';
       f.addEventListener('click',function(e){ if(e.target.closest('.g-dl')) return; open(i); });
       f.addEventListener('keydown',function(e){ if(e.key==='Enter') open(i); });
       grid.appendChild(f);
@@ -677,10 +678,10 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
   }
   function show(){
     var p=cur[idx]; if(!p) return;
-    lbImg.src='assets/gallery/web/'+p.n; lbImg.alt=p.a;
-    lbDl.href='assets/gallery/web/'+p.n; lbDl.setAttribute('download',p.n);
+    lbImg.src='assets/assets/gallery/web/'+p.n; lbImg.alt=p.a;
+    lbDl.href='assets/assets/gallery/web/'+p.n; lbDl.setAttribute('download',p.n);
     lbCount.textContent=(idx+1)+' / '+cur.length;
-    var nx=cur[(idx+1)%cur.length]; if(nx){ new Image().src='assets/gallery/web/'+nx.n; }
+    var nx=cur[(idx+1)%cur.length]; if(nx){ new Image().src='assets/assets/gallery/web/'+nx.n; }
   }
   function open(i){ idx=i; lb.classList.add('open'); document.body.style.overflow='hidden'; show(); }
   function close(){ lb.classList.remove('open'); document.body.style.overflow=''; lbImg.src=''; }
@@ -707,7 +708,7 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
     loadZip().then(function(){
       var z=new JSZip(), done=0, i=0, total=list.length;
       return new Promise(function(resolve,reject){
-        function next(){ if(i>=total) return; var p=list[i++]; fetch('assets/gallery/web/'+p.n).then(function(r){ if(!r.ok) throw new Error('fetch'); return r.blob(); }).then(function(b){ z.file(p.n,b); done++; btn.textContent='Adding photos '+done+'/'+total+'\u2026'; if(done===total) resolve(); else next(); }).catch(reject); }
+        function next(){ if(i>=total) return; var p=list[i++]; fetch('assets/assets/gallery/web/'+p.n).then(function(r){ if(!r.ok) throw new Error('fetch'); return r.blob(); }).then(function(b){ z.file(p.n,b); done++; btn.textContent='Adding photos '+done+'/'+total+'\u2026'; if(done===total) resolve(); else next(); }).catch(reject); }
         for(var k=0;k<4;k++) next();
       }).then(function(){ btn.textContent='Building ZIP\u2026'; return z.generateAsync({type:'blob',compression:'STORE'}); });
     }).then(function(blob){
@@ -1759,13 +1760,8 @@ function dismissWinners(){
   el.style.opacity='0';el.style.transition='opacity 0.8s';
   setTimeout(function(){el.style.display='none';cv.style.display='none';el.style.opacity='1';el.style.transition='';if(_wRaf)cancelAnimationFrame(_wRaf);},800);
 }
-// Auto-launch once per visit
-window.addEventListener('load',function(){
-  var el=document.getElementById('winners-overlay');
-  var cv=document.getElementById('winners-canvas');
-  el.style.display='flex';cv.style.display='block';
-  _wInitConfetti();
-});
+// Winners splash no longer auto-launches (site opens directly on the Recap section)
+
 function showHighlights(){
   var overlay=document.getElementById('highlights-overlay');
   var v=document.getElementById('highlights-video');
