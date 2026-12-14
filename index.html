@@ -395,6 +395,53 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
   .footer-inner{gap:24px;}
   .footer-col{margin-top:0;}
 }
+
+/* ===== RECAP & GALLERY ===== */
+.recap-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;max-width:1180px;margin:0 auto 28px;}
+.trophy-card{position:relative;background:linear-gradient(160deg,rgba(184,150,107,0.10),var(--card-bg));border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.trophy-card.champ{border-color:var(--gold);box-shadow:0 0 48px rgba(232,200,110,0.16),var(--shadow);}
+.trophy-card img{display:block;width:100%;height:300px;object-fit:cover;object-position:center 30%;}
+.trophy-card.champ img{height:380px;}
+.trophy-card .tc-body{padding:22px 26px 26px;text-align:center;}
+.tc-label{font-size:0.72rem;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.trophy-card.champ .tc-label{color:var(--gold-bright);font-size:0.8rem;}
+.tc-name{font-size:1.7rem;font-weight:900;color:#fff;line-height:1.1;}
+.trophy-card.champ .tc-name{font-size:2.3rem;background:linear-gradient(135deg,#fff 40%,var(--gold-bright));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.tc-runner{margin-top:16px;padding-top:16px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:center;gap:14px;text-align:left;color:var(--muted);}
+.tc-runner img{width:128px;height:86px;object-fit:cover;border-radius:8px;border:1px solid var(--border);flex-shrink:0;}
+.trophy-card.champ .tc-runner img{width:160px;height:107px;}
+.tc-runner span{display:block;font-size:0.68rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+.tc-runner strong{font-size:1.1rem;}
+.tc-runner strong{color:var(--gold-light);letter-spacing:0.02em;}
+.recap-thanks{max-width:760px;margin:0 auto 34px;text-align:center;color:var(--muted);font-size:1.02rem;line-height:1.7;}
+.recap-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:8px;}
+.gallery-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;max-width:1180px;margin:56px auto 22px;}
+.gallery-filters{display:flex;gap:8px;flex-wrap:wrap;}
+.g-filter{background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 18px;border-radius:30px;font:600 0.82rem inherit;font-family:inherit;cursor:pointer;transition:var(--transition);}
+.g-filter:hover{border-color:var(--gold);color:var(--gold-light);}
+.g-filter.active{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#1a1000;border-color:transparent;}
+.gallery-count{font-size:0.82rem;color:var(--muted);}
+.gallery-grid{column-count:4;column-gap:14px;max-width:1180px;margin:0 auto;}
+.g-item{position:relative;break-inside:avoid;margin:0 0 14px;border-radius:10px;overflow:hidden;background:var(--card-bg);cursor:zoom-in;border:1px solid var(--border);}
+.g-item img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.4,0,.2,1);}
+.g-item:hover img{transform:scale(1.045);}
+.g-item .g-dl{position:absolute;right:8px;bottom:8px;width:38px;height:38px;border-radius:50%;background:rgba(8,13,24,0.78);border:1px solid rgba(232,200,110,0.5);color:var(--gold-bright);display:flex;align-items:center;justify-content:center;font-size:1.05rem;opacity:0;transform:translateY(6px);transition:var(--transition);backdrop-filter:blur(6px);}
+.g-item:hover .g-dl,.g-item:focus-within .g-dl{opacity:1;transform:none;}
+.g-item .g-dl:hover{background:var(--gold);color:#1a1000;}
+@media(hover:none){.g-item .g-dl{opacity:1;transform:none;}}
+.lightbox{position:fixed;inset:0;z-index:100001;background:rgba(4,7,14,0.96);display:none;align-items:center;justify-content:center;flex-direction:column;}
+.lightbox.open{display:flex;}
+.lb-stage{position:relative;max-width:min(94vw,1500px);max-height:78vh;display:flex;align-items:center;justify-content:center;}
+.lb-stage img{max-width:94vw;max-height:78vh;object-fit:contain;border-radius:6px;box-shadow:0 10px 60px rgba(0,0,0,0.7);}
+.lb-bar{display:flex;align-items:center;gap:14px;margin-top:18px;color:var(--muted);font-size:0.85rem;}
+.lb-btn{background:rgba(255,255,255,0.07);border:1px solid rgba(184,150,107,0.35);color:var(--gold-light);border-radius:50%;width:46px;height:46px;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition);}
+.lb-btn:hover{background:var(--gold);color:#1a1000;}
+.lb-dl{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#1a1000;font-weight:700;padding:11px 24px;border-radius:30px;font-size:0.88rem;}
+.lb-close{position:absolute;top:18px;right:20px;}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);}
+.lb-prev{left:16px}.lb-next{right:16px}
+@media(max-width:1000px){.gallery-grid{column-count:3}.recap-grid{grid-template-columns:1fr}.trophy-card.champ img{height:320px}}
+@media(max-width:620px){.gallery-grid{column-count:2;column-gap:10px}.g-item{margin-bottom:10px}.trophy-card img,.trophy-card.champ img{height:230px}.tc-name{font-size:1.4rem}.trophy-card.champ .tc-name{font-size:1.8rem}.lb-nav{top:auto;bottom:22px;transform:none}.lb-prev{left:18px}.lb-next{right:18px}.lb-bar{margin-bottom:56px}}
 </style>
 </head>
 <body>
@@ -408,6 +455,7 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
       <div class="nav-title"><strong>CKSC Champions Trophy</strong><small>Dec 6, 2026 &middot; Pleasant Park &middot; Apex, NC</small></div>
     </a>
     <ul class="nav-links">
+      <li><a href="#recap" style="color:var(--gold-bright);font-weight:700;">Recap &amp; Photos</a></li>
       <li><a href="#teams">Teams</a></li>
       <!-- Raffle section hidden -->
       <li><a href="raffle.html" style="color:var(--gold-bright);font-weight:700;letter-spacing:0.5px;text-shadow:0 0 12px rgba(232,200,110,0.6);animation:goldPulse 2s ease-in-out infinite;">🎡 Raffle Live</a></li>
@@ -425,6 +473,7 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
 </nav>
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobileMenu">
+  <a href="#recap" onclick="closeMenu()" style="color:var(--gold-bright);font-weight:700;">&#128248; Recap &amp; Photos</a>
   <a href="#teams" onclick="closeMenu()">&#9917; Teams</a>
   <!-- Raffle section hidden -->
   <a href="raffle.html" onclick="closeMenu()" style="color:var(--gold-bright);font-weight:700;text-shadow:0 0 10px rgba(232,200,110,0.5);">🎡 Raffle Live</a>
@@ -466,6 +515,7 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
       <div class="cd-unit"><span class="num" id="cd-s">&mdash;</span><span class="lbl">Sec</span></div>
     </div>
     <div class="cta-row">
+      <a href="#gallery" class="btn btn-gold">&#128248; Photos &amp; Recap</a>
       <a href="https://www.youtube.com/@ckscfootballclub" target="_blank" rel="noopener" class="btn btn-yt">&#9654; Watch Replays on YouTube</a>
     </div>
   </div>
@@ -539,6 +589,86 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
     </div>
   </div>
 </div>
+<!-- RECAP & GALLERY -->
+<section id="recap">
+  <div class="section">
+    <div class="section-head"><span class="eyebrow">Tournament Recap &middot; December 6, 2026</span><h2>That&rsquo;s a Wrap, Carolina Champions Trophy 2026</h2><p>Six clubs, one unforgettable day at Pleasant Park. Congratulations to our champions and runners-up, and thank you to every team, sponsor and supporter.</p></div>
+    <div class="recap-grid">
+      <div class="trophy-card champ">
+        <img src="assets/ny-challengers-trophy.png" alt="New York Challengers with the Champions Trophy">
+        <div class="tc-body"><div class="tc-label">Champions Trophy Winners</div><div class="tc-name">New York Challengers</div><div class="tc-runner"><img src="assets/gallery/thumb/CCT2026-Photo-02.jpg" alt="Charlotte Minnals with the runners-up trophy" loading="lazy"><div><span>Runners-up</span><strong>Charlotte Minnals</strong></div></div></div>
+      </div>
+      <div class="trophy-card">
+        <img src="assets/md-strikers-winners.png" alt="MD Strikers, Challengers Trophy winners">
+        <div class="tc-body"><div class="tc-label">Challengers Trophy Winners</div><div class="tc-name">MD Strikers</div><div class="tc-runner"><img src="assets/gallery/thumb/CCT2026-Photo-09.jpg" alt="CKSC Warriors team" loading="lazy" style="object-position:center 40%"><div><span>Runners-up</span><strong>CKSC Warriors</strong></div></div></div>
+      </div>
+    </div>
+    <p class="recap-thanks">Thank you CKSC Warriors, CKSC Gladiators, Khalazis, Charlotte Minnals, MD Strikers and NY Challengers for making the second annual Carolina Champions Trophy a grand success. See you next year!</p>
+    <div class="recap-cta">
+      <a href="https://www.youtube.com/@ckscfootballclub" target="_blank" rel="noopener" class="btn btn-yt">&#9654; Watch Replays on YouTube</a>
+      <a href="assets/gallery/CCT2026-Photos.zip" download class="btn btn-gold">&#11015; Download All Photos (ZIP)</a>
+    </div>
+    <div class="gallery-bar" id="gallery">
+      <div class="gallery-filters" id="galleryFilters">
+        <button class="g-filter active" data-f="all">All Photos</button>
+        <button class="g-filter" data-f="awards">Awards Ceremony</button>
+        <button class="g-filter" data-f="teams">Teams</button>
+        <button class="g-filter" data-f="action">Match Action</button>
+      </div>
+      <div class="gallery-count" id="galleryCount"></div>
+    </div>
+    <div class="gallery-grid" id="galleryGrid" aria-label="Tournament photo gallery"></div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">&#10005;</button>
+  <button class="lb-btn lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
+  <button class="lb-btn lb-nav lb-next" id="lbNext" aria-label="Next photo">&#8250;</button>
+  <div class="lb-stage"><img id="lbImg" alt=""></div>
+  <div class="lb-bar"><span id="lbCount"></span><a class="lb-dl" id="lbDl" href="#" download>&#11015; Download photo</a></div>
+</div>
+<script src="assets/gallery/gallery-data.js"></script>
+<script>
+(function(){
+  var data=(window.CCT_GALLERY||[]).slice(), grid=document.getElementById('galleryGrid'), cur=[], idx=0, filter='all';
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), lbDl=document.getElementById('lbDl'), lbCount=document.getElementById('lbCount');
+  function render(){
+    cur=data.filter(function(p){return filter==='all'||p.c===filter;});
+    grid.innerHTML='';
+    cur.forEach(function(p,i){
+      var f=document.createElement('figure'); f.className='g-item'; f.tabIndex=0;
+      f.innerHTML='<img loading="lazy" decoding="async" width="'+p.w+'" height="'+p.h+'" src="assets/gallery/thumb/'+p.n+'" alt="'+p.a+'"><a class="g-dl" href="assets/gallery/web/'+p.n+'" download="'+p.n+'" aria-label="Download photo" title="Download">&#11015;</a>';
+      f.addEventListener('click',function(e){ if(e.target.closest('.g-dl')) return; open(i); });
+      f.addEventListener('keydown',function(e){ if(e.key==='Enter') open(i); });
+      grid.appendChild(f);
+    });
+    document.getElementById('galleryCount').textContent=cur.length+' photos';
+  }
+  function show(){
+    var p=cur[idx]; if(!p) return;
+    lbImg.src='assets/gallery/web/'+p.n; lbImg.alt=p.a;
+    lbDl.href='assets/gallery/web/'+p.n; lbDl.setAttribute('download',p.n);
+    lbCount.textContent=(idx+1)+' / '+cur.length;
+    var nx=cur[(idx+1)%cur.length]; if(nx){ new Image().src='assets/gallery/web/'+nx.n; }
+  }
+  function open(i){ idx=i; lb.classList.add('open'); document.body.style.overflow='hidden'; show(); }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow=''; lbImg.src=''; }
+  function step(d){ idx=(idx+d+cur.length)%cur.length; show(); }
+  document.getElementById('lbClose').onclick=close;
+  document.getElementById('lbPrev').onclick=function(){step(-1)};
+  document.getElementById('lbNext').onclick=function(){step(1)};
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  document.addEventListener('keydown',function(e){ if(!lb.classList.contains('open')) return; if(e.key==='Escape') close(); if(e.key==='ArrowLeft') step(-1); if(e.key==='ArrowRight') step(1); });
+  var tx=null; lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){ if(tx===null) return; var dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50) step(dx<0?1:-1); tx=null; },{passive:true});
+  document.getElementById('galleryFilters').addEventListener('click',function(e){
+    var b=e.target.closest('.g-filter'); if(!b) return; filter=b.getAttribute('data-f');
+    document.querySelectorAll('.g-filter').forEach(function(x){x.classList.toggle('active',x===b);}); render();
+  });
+  render();
+})();
+</script>
+<div class="section-divider"></div>
 <!-- TEAMS — moved here from below -->
 <section id="teams">
   <div class="section">
@@ -1090,7 +1220,7 @@ footer{background:var(--navy-deepest);border-top:1px solid var(--border);padding
 <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
   <div class="mbn-items">
     <a href="#home" class="mbn-item"><span class="ico">&#127968;</span>Home</a>
-    <a href="#schedule" class="mbn-item"><span class="ico">&#128197;</span>Schedule</a>
+    <a href="#gallery" class="mbn-item"><span class="ico">&#128248;</span>Photos</a>
     <a href="raffle.html" class="mbn-item" style="color:var(--gold-bright);"><span class="ico">🎡</span>Raffle</a>
     <a href="#scores" class="mbn-item"><span class="ico">&#127942;</span>Bracket</a>
     <a href="https://www.youtube.com/@ckscfootballclub" class="mbn-item" target="_blank"><span class="ico">&#9654;</span>Stream</a>
